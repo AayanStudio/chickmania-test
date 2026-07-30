@@ -1,0 +1,1479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chickmania | Premium Frozen Chicken Products</title>
+<meta name="description" content="Chickmania — premium, hygienically prepared, halal frozen chicken products. Burger patties, nuggets, boneless chicken, sausages and more, delivered fresh-frozen to your door.">
+<meta name="theme-color" content="#8B003A">
+
+<!-- Schema.org markup for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Chickmania",
+  "description": "Premium halal frozen chicken products — burger patties, nuggets, boneless chicken, sausages, parathas and sauces.",
+  "url": "https://chickmania.example.com",
+  "logo": "https://chickmania.example.com/logo.png",
+  "sameAs": [
+    "https://facebook.com/chickmania",
+    "https://instagram.com/chickmania",
+    "https://tiktok.com/@chickmania"
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   CHICKMANIA — DESIGN TOKENS
+   ============================================================ */
+:root{
+  --primary:#E91E63;
+  --primary-dim:#c81753;
+  --secondary:#8B003A;
+  --bg:#FFF7FA;
+  --white:#FFFFFF;
+  --text:#222222;
+  --accent:#FFC107;
+  --ink:#2b0a17;
+  --frost:#eaf7fb;
+  --line:rgba(139,0,58,0.12);
+  --glass: rgba(255,255,255,0.55);
+  --glass-brd: rgba(255,255,255,0.65);
+  --shadow-sm: 0 6px 18px rgba(139,0,58,0.10);
+  --shadow-md: 0 16px 40px rgba(139,0,58,0.14);
+  --shadow-lg: 0 30px 70px rgba(139,0,58,0.22);
+  --radius:18px;
+  --radius-lg:28px;
+  --grad-primary: linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+  --grad-warm: linear-gradient(120deg,var(--accent) 0%,var(--primary) 60%,var(--secondary) 100%);
+  --font-display:"Fraunces", Georgia, serif;
+  --font-body:"Manrope", -apple-system, sans-serif;
+  --container: 1240px;
+  --nav-h: 84px;
+}
+
+html[data-theme="dark"]{
+  --bg:#1a0610;
+  --white:#2a0d1a;
+  --text:#f6e9ee;
+  --frost:#2a1420;
+  --line:rgba(255,199,215,0.14);
+  --glass: rgba(45,10,25,0.55);
+  --glass-brd: rgba(255,255,255,0.10);
+  --shadow-sm: 0 6px 18px rgba(0,0,0,0.35);
+  --shadow-md: 0 16px 40px rgba(0,0,0,0.4);
+  --shadow-lg: 0 30px 70px rgba(0,0,0,0.55);
+}
+
+*,*::before,*::after{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto;}
+  *,*::before,*::after{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background .4s ease,color .4s ease;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+ul{list-style:none;}
+input,textarea,select{font-family:inherit; font-size:1rem;}
+.container{max-width:var(--container); margin:0 auto; padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; line-height:1.08; letter-spacing:-0.01em;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--secondary); background:rgba(233,30,99,0.08);
+  padding:7px 16px; border-radius:100px; border:1px solid var(--line);
+}
+html[data-theme="dark"] .eyebrow{color:#ffb9cf;}
+.section-head{max-width:640px; margin-bottom:52px;}
+.section-head h2{font-size:clamp(2rem,4vw,2.9rem); margin:14px 0 14px;}
+.section-head p{font-size:1.05rem; opacity:0.75; line-height:1.6;}
+.section-head.center{margin-left:auto; margin-right:auto; text-align:center;}
+section{position:relative; padding:110px 0;}
+.btn{
+  display:inline-flex; align-items:center; gap:10px; justify-content:center;
+  padding:16px 30px; border-radius:100px; font-weight:700; font-size:0.98rem;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease, background .3s ease;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--grad-primary); color:#fff; box-shadow:0 12px 30px rgba(233,30,99,0.38);}
+.btn-primary:hover{transform:translateY(-4px) scale(1.02); box-shadow:0 18px 40px rgba(233,30,99,0.48);}
+.btn-ghost{background:var(--white); color:var(--secondary); border:1.5px solid var(--line); box-shadow:var(--shadow-sm);}
+.btn-ghost:hover{transform:translateY(-4px); border-color:var(--primary);}
+.btn-wa{background:#25D366; color:#fff; box-shadow:0 12px 30px rgba(37,211,102,0.35);}
+.btn-wa:hover{transform:translateY(-4px) scale(1.02);}
+.btn-sm{padding:10px 18px; font-size:0.85rem; border-radius:100px;}
+
+/* glass card */
+.glass{
+  background:var(--glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border:1px solid var(--glass-brd);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+
+/* ============================================================
+   LOADING SCREEN
+   ============================================================ */
+#loader{
+  position:fixed; inset:0; z-index:9999; background:var(--secondary);
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
+  transition:opacity .7s ease, visibility .7s ease;
+}
+#loader.hide{opacity:0; visibility:hidden; pointer-events:none;}
+#loader .mark{
+  font-family:var(--font-display); font-size:2.6rem; color:#fff; font-weight:700;
+  animation:pulseMark 1.4s ease-in-out infinite;
+}
+#loader .mark span{color:var(--accent);}
+@keyframes pulseMark{0%,100%{transform:scale(1); opacity:1;} 50%{transform:scale(1.06); opacity:0.85;}}
+#loader .bar{width:220px; height:3px; background:rgba(255,255,255,0.2); border-radius:10px; overflow:hidden;}
+#loader .bar i{display:block; height:100%; width:0%; background:var(--accent); border-radius:10px; animation:loadBar 1.6s ease forwards;}
+@keyframes loadBar{to{width:100%;}}
+
+/* ============================================================
+   ANNOUNCEMENT BAR
+   ============================================================ */
+.announce{
+  background:var(--ink); color:#fff; text-align:center; font-size:0.82rem; font-weight:600;
+  letter-spacing:0.02em; padding:9px 16px; position:relative; z-index:500;
+}
+.announce marquee-track{display:flex;}
+.announce .wrap{display:flex; gap:36px; justify-content:center; flex-wrap:wrap;}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:400;
+  padding:18px 0; transition:all .4s cubic-bezier(.2,.8,.2,1);
+}
+header .container{display:flex; align-items:center; justify-content:space-between;}
+header.solid{
+  background:var(--glass); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
+  box-shadow:var(--shadow-sm); padding:12px 0; border-bottom:1px solid var(--line);
+}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.5rem; color:#fff; letter-spacing:-0.02em;}
+header.solid .logo, .footer .logo{color:var(--secondary);}
+html[data-theme="dark"] header.solid .logo{color:#ffdce8;}
+.logo .dot{width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,193,7,0.25);}
+nav ul{display:flex; align-items:center; gap:34px;}
+nav ul a{font-weight:600; font-size:0.95rem; color:#fff; position:relative; padding:6px 0;}
+header.solid nav ul a{color:var(--text);}
+nav ul a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--accent); transition:width .3s ease;}
+nav ul a:hover::after{width:100%;}
+.nav-actions{display:flex; align-items:center; gap:14px;}
+.icon-btn{
+  width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  background:rgba(255,255,255,0.14); color:#fff; position:relative; transition:.3s ease;
+}
+header.solid .icon-btn{background:rgba(139,0,58,0.08); color:var(--secondary);}
+.icon-btn:hover{background:var(--primary); color:#fff; transform:translateY(-2px);}
+.icon-btn svg{width:19px; height:19px;}
+.badge-count{
+  position:absolute; top:-4px; right:-4px; background:var(--accent); color:var(--secondary);
+  font-size:0.65rem; font-weight:800; width:19px; height:19px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center; border:2px solid var(--white);
+}
+.hamburger{display:none; width:42px; height:42px; border-radius:12px; align-items:center; justify-content:center; background:rgba(255,255,255,0.14); color:#fff;}
+header.solid .hamburger{background:rgba(139,0,58,0.08); color:var(--secondary);}
+
+.mobile-menu{
+  position:fixed; top:0; right:-100%; width:min(340px,86vw); height:100vh; z-index:600;
+  background:var(--white); box-shadow:var(--shadow-lg); padding:30px 26px; transition:right .45s cubic-bezier(.2,.8,.2,1);
+  display:flex; flex-direction:column; gap:26px;
+}
+.mobile-menu.open{right:0;}
+.mobile-menu ul{display:flex; flex-direction:column; gap:6px;}
+.mobile-menu ul a{display:block; padding:14px 6px; font-weight:700; font-size:1.1rem; border-bottom:1px solid var(--line);}
+.mm-close{align-self:flex-end; width:40px; height:40px; border-radius:50%; background:var(--bg); display:flex; align-items:center; justify-content:center;}
+.overlay{position:fixed; inset:0; background:rgba(10,0,5,0.5); z-index:550; opacity:0; visibility:hidden; transition:.35s ease;}
+.overlay.show{opacity:1; visibility:visible;}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  overflow:hidden; background:var(--ink);
+}
+.hero-media{position:absolute; inset:0; z-index:0;}
+.hero-media video, .hero-media .fallback-bg{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+}
+.fallback-bg{
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255,193,7,0.35), transparent 45%),
+    radial-gradient(circle at 85% 15%, rgba(233,30,99,0.55), transparent 50%),
+    radial-gradient(circle at 50% 90%, rgba(139,0,58,0.7), transparent 55%),
+    linear-gradient(135deg,#2b0a17 0%, #5c0d2c 45%, #8B003A 100%);
+  background-size:180% 180%, 180% 180%, 180% 180%, 100% 100%;
+  animation:heroDrift 16s ease-in-out infinite alternate;
+}
+@keyframes heroDrift{
+  0%{background-position:10% 10%, 90% 0%, 50% 100%, 0 0;}
+  100%{background-position:30% 30%, 70% 20%, 40% 80%, 0 0;}
+}
+.hero-media::after{
+  content:""; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(20,3,10,0.55) 0%, rgba(20,3,10,0.55) 55%, rgba(20,3,10,0.85) 100%);
+  z-index:1;
+}
+.steam{position:absolute; bottom:-10%; border-radius:50%; filter:blur(30px); opacity:0.35; background:radial-gradient(circle,#fff,transparent 70%); animation:steamRise linear infinite;}
+@keyframes steamRise{0%{transform:translateY(0) scale(1); opacity:0.3;} 100%{transform:translateY(-120vh) scale(2.4); opacity:0;}}
+
+.hero-content{position:relative; z-index:2; text-align:center; color:#fff; padding:calc(var(--nav-h) + 40px) 24px 60px; max-width:900px;}
+.hero-badge{
+  display:inline-flex; align-items:center; gap:8px; padding:9px 20px; border-radius:100px;
+  background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.25); backdrop-filter:blur(10px);
+  font-size:0.8rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:26px;
+}
+.hero-badge .dot{width:8px; height:8px; border-radius:50%; background:var(--accent);}
+.hero-logo-mark{
+  font-family:var(--font-display); font-weight:800; font-size:clamp(1.4rem,3vw,1.9rem); margin-bottom:18px; letter-spacing:-0.02em;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.hero-logo-mark .dot{width:12px; height:12px; border-radius:50%; background:var(--accent); box-shadow:0 0 24px rgba(255,193,7,0.7);}
+.hero h1{font-size:clamp(2.6rem,6.2vw,5.2rem); margin-bottom:22px; text-shadow:0 10px 40px rgba(0,0,0,0.4);}
+.hero h1 em{font-style:normal; color:var(--accent);}
+.hero .sub{font-size:clamp(1.05rem,1.6vw,1.35rem); line-height:1.75; font-weight:500; color:rgba(255,255,255,0.92); margin-bottom:38px;}
+.hero .sub b{color:var(--accent); font-weight:700;}
+.hero-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap; margin-bottom:46px;}
+.trust-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+.trust-chip{
+  display:flex; align-items:center; gap:8px; font-size:0.85rem; font-weight:700; padding:11px 18px;
+  border-radius:100px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); backdrop-filter:blur(8px);
+}
+.scroll-indicator{
+  position:absolute; bottom:34px; left:50%; transform:translateX(-50%); z-index:3; color:#fff;
+  display:flex; flex-direction:column; align-items:center; gap:8px; font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; opacity:0.85;
+}
+.scroll-indicator .mouse{width:26px; height:42px; border:2px solid rgba(255,255,255,0.7); border-radius:16px; position:relative;}
+.scroll-indicator .mouse i{position:absolute; top:6px; left:50%; transform:translateX(-50%); width:4px; height:8px; background:var(--accent); border-radius:4px; animation:scrollDot 1.6s ease infinite;}
+@keyframes scrollDot{0%{opacity:1; top:6px;} 70%{opacity:0;} 100%{opacity:0; top:22px;}}
+
+/* ============================================================
+   CATEGORIES
+   ============================================================ */
+.cat-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:22px;}
+.cat-card{
+  position:relative; padding:34px 20px 26px; border-radius:var(--radius); text-align:center; cursor:pointer;
+  background:var(--white); box-shadow:var(--shadow-sm); border:1px solid var(--line); overflow:hidden;
+  transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
+}
+.cat-card::before{
+  content:""; position:absolute; inset:0; background:var(--grad-primary); opacity:0; transition:opacity .4s ease; z-index:0;
+}
+.cat-card:hover{transform:translateY(-10px) scale(1.03); box-shadow:var(--shadow-lg);}
+.cat-card:hover::before{opacity:1;}
+.cat-card > *{position:relative; z-index:1;}
+.cat-icon{
+  width:64px; height:64px; margin:0 auto 16px; border-radius:50%; background:var(--frost);
+  display:flex; align-items:center; justify-content:center; font-size:1.8rem; transition:.4s ease;
+}
+.cat-card:hover .cat-icon{background:rgba(255,255,255,0.2); transform:scale(1.1) rotate(-6deg);}
+.cat-card h4{font-size:1rem; margin-bottom:6px; transition:.3s ease;}
+.cat-card p{font-size:0.8rem; opacity:0.6; transition:.3s ease;}
+.cat-card:hover h4, .cat-card:hover p{color:#fff; opacity:1;}
+
+/* ============================================================
+   PRODUCTS
+   ============================================================ */
+.toolbar{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:38px;}
+.filter-pills{display:flex; gap:10px; flex-wrap:wrap;}
+.pill{
+  padding:10px 20px; border-radius:100px; font-weight:700; font-size:0.85rem; background:var(--white);
+  border:1.5px solid var(--line); box-shadow:var(--shadow-sm); transition:.3s ease;
+}
+.pill.active, .pill:hover{background:var(--grad-primary); color:#fff; border-color:transparent;}
+.search-box{
+  display:flex; align-items:center; gap:8px; background:var(--white); border:1.5px solid var(--line);
+  border-radius:100px; padding:10px 18px; min-width:230px; box-shadow:var(--shadow-sm);
+}
+.search-box input{border:none; outline:none; background:none; width:100%; color:var(--text);}
+.search-box svg{width:17px; height:17px; opacity:0.5; flex-shrink:0;}
+
+.prod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px;}
+.prod-card{
+  position:relative; background:var(--white); border-radius:var(--radius); overflow:hidden; border:1px solid var(--line);
+  box-shadow:var(--shadow-sm); transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease;
+  display:flex; flex-direction:column;
+}
+.prod-card:hover{transform:translateY(-10px); box-shadow:var(--shadow-lg);}
+.prod-media{
+  position:relative; aspect-ratio:1/0.9; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(150deg,var(--frost) 0%, #ffffff 60%); overflow:hidden;
+}
+.prod-media::before{
+  content:""; position:absolute; width:200%; height:200%; top:-50%; left:-50%;
+  background:conic-gradient(from 0deg, transparent 0 80%, rgba(233,30,99,0.06) 100%);
+  animation:spin 10s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.prod-emoji{font-size:4rem; filter:drop-shadow(0 14px 18px rgba(139,0,58,0.25)); position:relative; z-index:1; transition:transform .5s ease;}
+.prod-card:hover .prod-emoji{transform:scale(1.12) rotate(-4deg);}
+.frost-corner{position:absolute; width:46px; height:46px; opacity:0.5; z-index:1;}
+.frost-corner.tl{top:8px; left:8px;}
+.frost-corner.br{bottom:8px; right:8px; transform:rotate(180deg);}
+.ribbon{
+  position:absolute; top:14px; left:-6px; z-index:2; font-size:0.68rem; font-weight:800; letter-spacing:0.03em;
+  padding:6px 14px 6px 18px; color:#fff; box-shadow:0 6px 14px rgba(0,0,0,0.18);
+  clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%);
+}
+.ribbon.best{background:linear-gradient(90deg,#ff7a45,#ff3d3d);}
+.ribbon.pop{background:linear-gradient(90deg,var(--accent),#ff9800); color:#5c3a00;}
+.ribbon.new{background:linear-gradient(90deg,#2ecc71,#0fa968);}
+.wish-btn{
+  position:absolute; top:12px; right:12px; z-index:3; width:38px; height:38px; border-radius:50%;
+  background:rgba(255,255,255,0.85); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center;
+  transition:.3s ease; box-shadow:var(--shadow-sm);
+}
+.wish-btn svg{width:18px; height:18px; stroke:var(--secondary); fill:none; transition:.3s ease;}
+.wish-btn.active svg{fill:var(--primary); stroke:var(--primary);}
+.wish-btn:hover{transform:scale(1.12);}
+.qv-btn{
+  position:absolute; left:50%; bottom:-50px; transform:translateX(-50%); z-index:3;
+  background:var(--ink); color:#fff; font-size:0.78rem; font-weight:700; padding:9px 18px; border-radius:100px;
+  transition:bottom .4s cubic-bezier(.2,.8,.2,1); white-space:nowrap;
+}
+.prod-media:hover .qv-btn{bottom:14px;}
+.prod-body{padding:20px 20px 22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.prod-cat{font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--primary);}
+.prod-body h4{font-size:1.08rem; font-weight:700; font-family:var(--font-body);}
+.prod-meta{display:flex; align-items:center; justify-content:space-between; font-size:0.82rem; opacity:0.7;}
+.stars{color:var(--accent); font-size:0.82rem; letter-spacing:1px;}
+.prod-price-row{display:flex; align-items:baseline; justify-content:space-between; margin-top:2px;}
+.price{font-size:1.3rem; font-weight:800; color:var(--secondary); font-family:var(--font-display);}
+.stock{font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:100px;}
+.stock.in{background:rgba(46,204,113,0.14); color:#1a9e58;}
+.stock.low{background:rgba(255,193,7,0.18); color:#a56b00;}
+.prod-actions{display:flex; gap:8px; margin-top:8px;}
+.prod-actions .btn{flex:1; padding:12px 10px; font-size:0.78rem;}
+.prod-actions .btn-primary{background:var(--grad-primary); color:#fff; box-shadow:none;}
+.prod-actions .btn-wa{background:#25D366; color:#fff; box-shadow:none;}
+
+/* view-all button under products */
+.view-all-wrap{display:flex; justify-content:center; margin-top:44px;}
+.btn-view-all{
+  padding:18px 46px; font-size:1.02rem; border-radius:100px; font-weight:800; letter-spacing:0.02em;
+  background:var(--grad-primary); color:#fff; box-shadow:0 16px 36px rgba(233,30,99,0.4);
+  display:inline-flex; align-items:center; gap:10px; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease;
+}
+.btn-view-all:hover{transform:translateY(-5px) scale(1.03); box-shadow:0 22px 46px rgba(233,30,99,0.5);}
+.btn-view-all svg{width:18px; height:18px; transition:transform .3s ease;}
+.btn-view-all:hover svg{transform:translateX(4px);}
+
+/* ============================================================
+   WHY CHOOSE US
+   ============================================================ */
+.why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:26px;}
+.why-card{
+  padding:34px 26px; border-radius:var(--radius); background:var(--white); border:1px solid var(--line);
+  box-shadow:var(--shadow-sm); text-align:left; transition:.4s ease;
+}
+.why-card:hover{transform:translateY(-8px); box-shadow:var(--shadow-md); border-color:var(--primary);}
+.why-icon{
+  width:58px; height:58px; border-radius:16px; background:var(--grad-primary); display:flex; align-items:center;
+  justify-content:center; font-size:1.5rem; margin-bottom:18px; color:#fff; box-shadow:0 12px 24px rgba(233,30,99,0.3);
+  animation:floaty 4s ease-in-out infinite;
+}
+@keyframes floaty{0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);}}
+.why-card h4{font-size:1.12rem; margin-bottom:8px;}
+.why-card p{font-size:0.9rem; opacity:0.7; line-height:1.55;}
+
+/* ============================================================
+   BEST SELLERS CAROUSEL
+   ============================================================ */
+.carousel-wrap{position:relative;}
+.carousel{display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; scrollbar-width:none;}
+.carousel::-webkit-scrollbar{display:none;}
+.carousel .prod-card{min-width:270px; scroll-snap-align:start;}
+.car-nav{display:flex; gap:12px; justify-content:flex-end; margin-top:20px; align-items:center;}
+.car-btn{
+  width:46px; height:46px; border-radius:50%; background:var(--white); border:1.5px solid var(--line);
+  display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-sm); transition:.3s ease;
+}
+.car-btn:hover{background:var(--grad-primary); color:#fff; border-color:transparent;}
+.car-btn.car-btn-forward{
+  width:58px; height:58px; background:var(--grad-primary); color:#fff; border-color:transparent;
+  box-shadow:0 14px 30px rgba(233,30,99,0.4); animation:forwardPulse 2.4s ease-in-out infinite;
+}
+.car-btn.car-btn-forward:hover{transform:scale(1.08); box-shadow:0 18px 38px rgba(233,30,99,0.5);}
+.car-btn.car-btn-forward svg{width:24px; height:24px;}
+@keyframes forwardPulse{0%,100%{box-shadow:0 14px 30px rgba(233,30,99,0.4);} 50%{box-shadow:0 14px 30px rgba(233,30,99,0.65);}}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:64px; align-items:center;}
+.about-visual{position:relative; aspect-ratio:1/1.05; border-radius:var(--radius-lg); overflow:hidden;
+  background:var(--grad-primary); box-shadow:var(--shadow-lg);}
+.about-visual .blob{position:absolute; border-radius:50%; filter:blur(2px);}
+.about-visual .b1{width:60%; aspect-ratio:1; background:rgba(255,255,255,0.14); top:-15%; right:-15%;}
+.about-visual .b2{width:45%; aspect-ratio:1; background:rgba(255,193,7,0.35); bottom:-10%; left:-10%;}
+.about-visual .center-mark{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; text-align:center; gap:8px; padding:30px;
+}
+.about-visual .center-mark .big{font-size:5rem;}
+.about-visual .center-mark h3{font-size:1.6rem; font-family:var(--font-display);}
+.about-visual .center-mark p{font-size:0.9rem; opacity:0.85; max-width:220px;}
+.about-text h2{font-size:clamp(2rem,3.6vw,2.7rem); margin:14px 0 18px;}
+.about-text p{font-size:1.02rem; line-height:1.75; opacity:0.78; margin-bottom:16px;}
+.counters{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:34px;}
+.counter-card{text-align:center; padding:22px 10px; border-radius:var(--radius); background:var(--white); border:1px solid var(--line); box-shadow:var(--shadow-sm);}
+.counter-card .num{font-family:var(--font-display); font-size:2.2rem; font-weight:800; color:var(--secondary);}
+.counter-card .lbl{font-size:0.78rem; font-weight:700; opacity:0.65; text-transform:uppercase; letter-spacing:0.06em; margin-top:4px;}
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+.review-viewport{overflow:hidden; position:relative; -webkit-mask-image:linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);}
+.review-track{display:flex; gap:24px; width:max-content; animation:reviewMarquee 42s linear infinite;}
+.review-viewport:hover .review-track, .review-viewport:focus-within .review-track{animation-play-state:paused;}
+@keyframes reviewMarquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+.review-card{
+  min-width:340px; padding:30px; border-radius:var(--radius); background:var(--white);
+  border:1px solid var(--line); box-shadow:var(--shadow-sm);
+}
+.review-top{display:flex; align-items:center; gap:14px; margin-bottom:16px;}
+.avatar{
+  width:50px; height:50px; border-radius:50%; background:var(--grad-primary); color:#fff; display:flex;
+  align-items:center; justify-content:center; font-weight:800; font-family:var(--font-display); font-size:1.1rem; flex-shrink:0;
+}
+.review-name{font-weight:700; font-size:0.98rem;}
+.review-loc{font-size:0.78rem; opacity:0.6;}
+.review-card p{font-size:0.95rem; line-height:1.65; opacity:0.8; font-style:italic;}
+
+/* ============================================================
+   GALLERY (masonry)
+   ============================================================ */
+.masonry{column-count:4; column-gap:18px;}
+.mason-item{
+  break-inside:avoid; margin-bottom:18px; border-radius:var(--radius); overflow:hidden; position:relative; cursor:pointer;
+  box-shadow:var(--shadow-sm);
+}
+.mason-item .tile{
+  width:100%; display:flex; align-items:center; justify-content:center; color:#fff; font-size:2.4rem;
+  transition:transform .6s ease;
+}
+.mason-item::after{
+  content:attr(data-cap); position:absolute; left:0; right:0; bottom:0; padding:16px 14px 12px; font-size:0.8rem; font-weight:700;
+  color:#fff; background:linear-gradient(0deg, rgba(0,0,0,0.55), transparent); opacity:0; transition:.35s ease;
+}
+.mason-item:hover::after{opacity:1;}
+.mason-item:hover .tile{transform:scale(1.12);}
+
+/* ============================================================
+   DELIVERY PROCESS
+   ============================================================ */
+.steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; position:relative;}
+.step{text-align:center; padding:0 20px; position:relative;}
+.step-num{
+  width:70px; height:70px; border-radius:50%; margin:0 auto 20px; background:var(--white); border:2px solid var(--primary);
+  display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:1.4rem;
+  color:var(--primary); position:relative; z-index:2; box-shadow:var(--shadow-sm);
+}
+.step-line{position:absolute; top:35px; left:50%; width:100%; height:2px; background:var(--line); z-index:1;}
+.step:last-child .step-line{display:none;}
+.step-line i{display:block; height:100%; width:0%; background:var(--grad-primary); transition:width 1.2s ease;}
+.step h4{font-size:1.05rem; margin-bottom:8px;}
+.step p{font-size:0.85rem; opacity:0.7;}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-list{max-width:800px; margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--line); padding:22px 0;}
+.faq-q{display:flex; align-items:center; justify-content:space-between; cursor:pointer; font-weight:700; font-size:1.02rem;}
+.faq-q .plus{width:26px; height:26px; border-radius:50%; background:var(--frost); display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:.3s ease; font-size:1rem;}
+.faq-item.open .plus{background:var(--primary); color:#fff; transform:rotate(135deg);}
+.faq-a{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+.faq-a p{padding-top:14px; font-size:0.92rem; opacity:0.75; line-height:1.7; max-width:640px;}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-wrap{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+.contact-info{display:flex; flex-direction:column; gap:18px;}
+.info-row{display:flex; gap:14px; align-items:flex-start; padding:18px; border-radius:var(--radius); background:var(--white); border:1px solid var(--line); box-shadow:var(--shadow-sm);}
+.info-icon{width:44px; height:44px; border-radius:12px; background:var(--grad-primary); color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+.info-row h5{font-size:0.95rem; margin-bottom:3px;}
+.info-row p, .info-row a{font-size:0.86rem; opacity:0.75;}
+.map-frame{border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-sm); height:210px;}
+.map-frame iframe{width:100%; height:100%; border:0; filter:grayscale(0.15);}
+.contact-form{padding:34px; border-radius:var(--radius); background:var(--white); border:1px solid var(--line); box-shadow:var(--shadow-sm); display:flex; flex-direction:column; gap:16px;}
+.field label{font-size:0.82rem; font-weight:700; margin-bottom:6px; display:block;}
+.field input, .field textarea{
+  width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--line); background:var(--bg); color:var(--text); outline:none; transition:.3s ease;
+}
+.field input:focus, .field textarea:focus{border-color:var(--primary); background:var(--white);}
+.form-msg{font-size:0.85rem; font-weight:700; color:#1a9e58; display:none;}
+.form-msg.show{display:block;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relative;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.1);}
+.footer-grid h5{font-size:0.95rem; margin-bottom:20px; color:#fff; letter-spacing:0.02em;}
+.footer-grid p{font-size:0.88rem; opacity:0.65; line-height:1.7; max-width:280px;}
+.footer-grid ul li{margin-bottom:12px;}
+.footer-grid ul a{font-size:0.88rem; opacity:0.7; transition:.25s ease;}
+.footer-grid ul a:hover{opacity:1; color:var(--accent); padding-left:4px;}
+.social-row{display:flex; gap:12px; margin-top:20px;}
+.social-row a{width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; transition:.3s ease;}
+.social-row a:hover{background:var(--primary); transform:translateY(-3px);}
+.social-row svg{width:18px; height:18px;}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:0.8rem; opacity:0.55; flex-wrap:wrap; gap:10px;}
+
+/* ============================================================
+   FLOATING BUTTONS
+   ============================================================ */
+.float-wa{
+  position:fixed; bottom:28px; left:28px; z-index:300; width:64px; height:64px; border-radius:50%;
+  background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 34px rgba(37,211,102,0.5);
+  animation:waPulse 2.6s ease-in-out infinite;
+}
+.float-wa svg{width:32px; height:32px;}
+@keyframes waPulse{0%,100%{transform:scale(1); box-shadow:0 14px 34px rgba(37,211,102,0.5);} 50%{transform:scale(1.08); box-shadow:0 18px 40px rgba(37,211,102,0.65);}}
+.back-top{
+  position:fixed; bottom:28px; right:28px; z-index:300; width:52px; height:52px; border-radius:50%;
+  background:var(--grad-primary); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:var(--shadow-md);
+  opacity:0; visibility:hidden; transform:translateY(20px); transition:.4s ease;
+}
+.back-top.show{opacity:1; visibility:visible; transform:translateY(0);}
+
+/* ============================================================
+   CART DRAWER + MODALS
+   ============================================================ */
+.drawer{
+  position:fixed; top:0; right:-100%; width:min(400px,92vw); height:100vh; background:var(--white); z-index:700;
+  box-shadow:var(--shadow-lg); transition:right .45s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column;
+}
+.drawer.open{right:0;}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--line);}
+.drawer-head h4{font-size:1.2rem;}
+.drawer-body{flex:1; overflow-y:auto; padding:20px 24px; display:flex; flex-direction:column; gap:16px;}
+.cart-item{display:flex; gap:14px; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--line);}
+.cart-thumb{width:56px; height:56px; border-radius:12px; background:var(--frost); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0;}
+.cart-item .ci-name{font-weight:700; font-size:0.92rem;}
+.cart-item .ci-price{font-size:0.82rem; opacity:0.65;}
+.qty-ctrl{display:flex; align-items:center; gap:8px; margin-top:6px;}
+.qty-ctrl button{width:24px; height:24px; border-radius:50%; background:var(--frost); font-weight:800;}
+.ci-remove{margin-left:auto; opacity:0.5;}
+.ci-remove:hover{opacity:1; color:var(--primary);}
+.drawer-foot{padding:22px 24px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:12px;}
+.subtotal-row{display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem;}
+.empty-cart{text-align:center; opacity:0.6; padding:40px 10px; font-size:0.9rem;}
+
+.modal-bg{position:fixed; inset:0; background:rgba(20,3,10,0.6); z-index:800; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:.35s ease; padding:20px;}
+.modal-bg.show{opacity:1; visibility:visible;}
+.modal-box{
+  background:var(--white); border-radius:var(--radius-lg); max-width:640px; width:100%; padding:36px; position:relative;
+  transform:scale(0.9); transition:.35s cubic-bezier(.2,.8,.2,1); display:grid; grid-template-columns:1fr 1.2fr; gap:28px;
+}
+.modal-bg.show .modal-box{transform:scale(1);}
+.modal-close{position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:50%; background:var(--frost); display:flex; align-items:center; justify-content:center;}
+.modal-media{aspect-ratio:1; border-radius:var(--radius); background:linear-gradient(150deg,var(--frost),#fff); display:flex; align-items:center; justify-content:center; font-size:5rem;}
+.modal-info h3{font-size:1.4rem; margin-bottom:8px;}
+.modal-info .price{font-size:1.6rem; display:block; margin:10px 0;}
+.modal-info p.desc{font-size:0.9rem; opacity:0.7; line-height:1.65; margin-bottom:16px;}
+.modal-actions{display:flex; gap:10px;}
+
+.lightbox{position:fixed; inset:0; background:rgba(10,0,5,0.9); z-index:800; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:.35s ease;}
+.lightbox.show{opacity:1; visibility:visible;}
+.lightbox-tile{width:min(420px,80vw); aspect-ratio:1; border-radius:var(--radius-lg); display:flex; align-items:center; justify-content:center; font-size:6rem; color:#fff; position:relative;}
+.lightbox-cap{position:absolute; bottom:-42px; color:#fff; font-weight:700; font-size:0.95rem; left:0; right:0; text-align:center;}
+.lightbox-close{position:absolute; top:30px; right:30px; width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,0.1); color:#fff; display:flex; align-items:center; justify-content:center;}
+
+/* reveal animation base */
+.reveal{opacity:0; transform:translateY(46px);}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1100px){
+  .cat-grid{grid-template-columns:repeat(3,1fr);}
+  .prod-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid{grid-template-columns:repeat(2,1fr);}
+  .about-wrap{grid-template-columns:1fr; gap:40px;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .masonry{column-count:3;}
+}
+@media (max-width:860px){
+  nav, .nav-actions .icon-btn.desktop-only{display:none;}
+  .hamburger{display:flex;}
+  .steps{grid-template-columns:1fr; gap:36px;}
+  .step-line{display:none;}
+  .masonry{column-count:2;}
+}
+@media (max-width:640px){
+  section{padding:70px 0;}
+  .cat-grid{grid-template-columns:repeat(2,1fr);}
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .modal-box{grid-template-columns:1fr;}
+  .hero-actions{flex-direction:column; width:100%;}
+  .hero-actions .btn{width:100%;}
+  .masonry{column-count:1;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loader">
+  <div class="mark">Chick<span>mania</span></div>
+  <div class="bar"><i></i></div>
+</div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">
+  <div class="wrap">
+    <span>🚚 Free delivery on orders above Rs. 2,000</span>
+    <span>🥩 100% Halal Certified</span>
+    <span>❄ Frozen Fresh, Never Compromised</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<header id="siteHeader">
+  <div class="container">
+    <a href="#home" class="logo"><span class="dot"></span> Chickmania</a>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn desktop-only" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn desktop-only" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn desktop-only" id="wishToggle" aria-label="Wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+        <span class="badge-count" id="wishCount">0</span>
+      </button>
+      <a href="https://wa.me/923000000000" target="_blank" class="icon-btn desktop-only" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1-.1.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
+      </a>
+      <button class="icon-btn" id="cartToggle" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <!-- inline search panel -->
+  <div class="container" id="searchPanel" style="display:none; padding-top:12px;">
+    <div class="search-box glass" style="max-width:420px;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" id="navSearchInput" placeholder="Search nuggets, patties, sausages...">
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose">✕</button>
+  <a href="#home" class="logo" style="color:var(--secondary);"><span class="dot"></span> Chickmania</a>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/923000000000" target="_blank" class="btn btn-wa" style="width:100%;">📲 Order on WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-media">
+    <!-- Replace this src with your own hero cooking/food cinematography video (mp4, ~10-20s loop, under 8MB for fast load) -->
+    <video id="heroVideo" autoplay muted loop playsinline poster="">
+      <source src="https://cdn.coverr.co/videos/coverr-frying-chicken-in-a-pan-2632/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="fallback-bg" id="fallbackBg"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Premium Halal Frozen Foods</div>
+    <div class="hero-logo-mark"><span class="dot"></span> CHICKMANIA</div>
+    <h1 class="reveal">Premium Frozen<br><em>Chicken Products</em></h1>
+    <p class="sub reveal"><b>Fresh.</b> Hygienically Prepared.<br><b>Frozen Fresh.</b> Delivered to Your Door.</p>
+    <div class="hero-actions reveal">
+      <a href="products.html" class="btn btn-primary">🛒 Shop Now</a>
+      <a href="https://wa.me/923000000000" target="_blank" class="btn btn-wa">📲 Order on WhatsApp</a>
+    </div>
+    <div class="trust-row reveal">
+      <div class="trust-chip">⭐ Premium Quality</div>
+      <div class="trust-chip">❄ Frozen Fresh</div>
+      <div class="trust-chip">🚚 Fast Delivery</div>
+      <div class="trust-chip">🥩 Halal Chicken</div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="mouse"><i></i></div></div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">What We Offer</span>
+      <h2 class="reveal">Featured Categories</h2>
+      <p class="reveal">Six ways to fill your freezer with restaurant-quality chicken, ready in minutes.</p>
+    </div>
+    <div class="cat-grid" id="catGrid"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS (HOME: MOST-SELLING ONLY) -->
+<section id="products" style="background:var(--white);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Best in Freezer</span>
+      <h2 class="reveal">Our Most Selling Products</h2>
+      <p class="reveal">The favorites customers reorder again and again — quality-checked and frozen at peak freshness.</p>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+    <div class="view-all-wrap">
+      <a href="products.html" class="btn-view-all reveal" id="viewAllBtn">
+        Show All Products
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The Chickmania Standard</span>
+      <h2 class="reveal">Why Choose Chickmania</h2>
+      <p class="reveal">Six promises we keep on every single pack we seal.</p>
+    </div>
+    <div class="why-grid" id="whyGrid"></div>
+  </div>
+</section>
+
+<!-- BEST SELLERS -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Customer Favorites</span>
+      <h2 class="reveal">Best Sellers</h2>
+      <p class="reveal">The packs that keep flying off shelves — and back into shopping carts.</p>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel" id="carouselTrack"></div>
+      <div class="car-nav">
+        <button class="car-btn" id="carPrev" aria-label="Previous products">←</button>
+        <button class="car-btn car-btn-forward" id="carNext" aria-label="Show more products forward">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-visual reveal">
+        <div class="blob b1"></div>
+        <div class="blob b2"></div>
+        <div class="center-mark">
+          <div class="big">🐔</div>
+          <h3>Est. Trusted Kitchen</h3>
+          <p>Small-batch prepared, blast-frozen, and sealed for freshness — every single day.</p>
+        </div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">Our Story</span>
+        <h2 class="reveal">Crafted Like a Restaurant. Packed Like a Promise.</h2>
+        <p class="reveal">Chickmania started with one belief: frozen food shouldn't mean lower quality. Every patty, nugget and sausage is prepared in a hygienically controlled kitchen, portioned by hand, and blast-frozen at peak flavor — so your family gets restaurant-quality chicken any night of the week.</p>
+        <p class="reveal">We work only with certified halal poultry, zero shortcuts, and a cold-chain delivery process that keeps every pack as fresh as the day it was sealed.</p>
+        <div class="counters">
+          <div class="counter-card"><div class="num" data-target="1000" data-suffix="+">0</div><div class="lbl">Happy Customers</div></div>
+          <div class="counter-card"><div class="num" data-target="50" data-suffix="+">0</div><div class="lbl">Products</div></div>
+          <div class="counter-card"><div class="num" data-target="5" data-suffix="★">0</div><div class="lbl">Customer Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" style="background:var(--white);">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Voices of Chickmania</span>
+      <h2 class="reveal">Customer Reviews</h2>
+      <p class="reveal">Real words from families who keep Chickmania in their freezer.</p>
+    </div>
+  </div>
+  <div class="review-viewport">
+    <div class="review-track" id="reviewTrack"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Behind the Freezer Door</span>
+      <h2 class="reveal">Gallery</h2>
+      <p class="reveal">A peek into our kitchen, our packs, and our people.</p>
+    </div>
+    <div class="masonry" id="masonryGrid"></div>
+  </div>
+</section>
+
+<!-- DELIVERY PROCESS -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="reveal">Delivery Process</h2>
+      <p class="reveal">From freezer to family table in four simple steps.</p>
+    </div>
+    <div class="steps" id="stepsGrid">
+      <div class="step reveal"><div class="step-num">1</div><div class="step-line"><i></i></div><h4>Choose Products</h4><p>Browse categories and pick your favorites from our frozen menu.</p></div>
+      <div class="step reveal"><div class="step-num">2</div><div class="step-line"><i></i></div><h4>Place Order</h4><p>Checkout online or send us your order directly on WhatsApp.</p></div>
+      <div class="step reveal"><div class="step-num">3</div><div class="step-line"><i></i></div><h4>Fast Delivery</h4><p>Our cold-chain riders deliver frozen-fresh, right to your door.</p></div>
+      <div class="step reveal"><div class="step-num">4</div><h4>Enjoy</h4><p>Cook in minutes and enjoy restaurant-quality chicken at home.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Questions</span>
+      <h2 class="reveal">Frequently Asked</h2>
+      <p class="reveal">Everything you need to know before your first order.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--white);">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Get in Touch</span>
+      <h2 class="reveal">Contact Us</h2>
+      <p class="reveal">Questions, bulk orders, or feedback — we're one message away.</p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <div class="info-row">
+          <div class="info-icon">📞</div>
+          <div><h5>Phone</h5><a href="tel:+923000000000">+92 300 0000000</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📲</div>
+          <div><h5>WhatsApp</h5><a href="https://wa.me/923000000000" target="_blank">Chat with us instantly</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">✉️</div>
+          <div><h5>Email</h5><a href="mailto:hello@chickmania.com">hello@chickmania.com</a></div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon">📍</div>
+          <div><h5>Address</h5><p>Ring Road, Peshawar, Khyber Pakhtunkhwa, Pakistan</p></div>
+        </div>
+        <div class="map-frame">
+          <iframe src="https://maps.google.com/maps?q=Peshawar%2C%20Pakistan&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" title="Chickmania location map"></iframe>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="field"><label for="cf-name">Full name</label><input id="cf-name" type="text" required placeholder="Your name"></div>
+        <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" required placeholder="you@example.com"></div>
+        <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" rows="4" required placeholder="How can we help?"></textarea></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+        <p class="form-msg" id="formMsg">✅ Message sent! We'll get back to you shortly.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo" style="color:#fff;"><span class="dot"></span> Chickmania</a>
+        <p style="margin-top:16px;">Premium halal frozen chicken products — hygienically prepared, frozen fresh, delivered to your door.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3H13.5V8.2c0-.9.3-1.5 1.6-1.5H16.5V4.1C16.1 4 15 4 13.7 4 11 4 9.2 5.6 9.2 8.5v2H6.5v3H9.2V21h4.3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3c.4 2.2 1.9 3.7 4 4v2.6c-1.5.1-2.8-.3-4-1.1v6.2A5.3 5.3 0 1110 9.4v2.7a2.6 2.6 0 102.1 2.6V3H14z"/></svg></a>
+          <a href="https://wa.me/923000000000" target="_blank" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <ul id="footerCats"></ul>
+      </div>
+      <div>
+        <h5>Newsletter</h5>
+        <p>Get restock alerts and offers straight to your inbox.</p>
+        <form style="display:flex; gap:8px; margin-top:14px;" onsubmit="event.preventDefault(); this.reset(); alert('Subscribed! Welcome to Chickmania.');">
+          <input type="email" required placeholder="Email address" style="flex:1; padding:11px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#fff;">
+          <button class="btn btn-primary btn-sm" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Chickmania. All rights reserved.</span>
+      <span>Made with 🧊 for chicken lovers everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/923000000000" target="_blank" class="float-wa" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.05 4.91A9.816 9.816 0 0012.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zm-7.01 15.24h-.01a8.23 8.23 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.83c0 4.55-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h4>Your Cart</h4><button id="cartClose" style="font-size:1.3rem;">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
+    <a class="btn btn-wa" id="waCheckout" style="width:100%;" target="_blank">📲 Checkout on WhatsApp</a>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-bg" id="quickViewModal">
+  <div class="modal-box">
+    <button class="modal-close" id="qvClose">✕</button>
+    <div class="modal-media" id="qvMedia"></div>
+    <div class="modal-info">
+      <span class="prod-cat" id="qvCat"></span>
+      <h3 id="qvName"></h3>
+      <div class="prod-meta"><span class="stars" id="qvStars"></span><span id="qvStock"></span></div>
+      <span class="price" id="qvPrice"></span>
+      <p class="desc" id="qvDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="qvAddCart">Add to Cart</button>
+        <a class="btn btn-wa" id="qvWa" target="_blank">WhatsApp Order</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lbClose">✕</button>
+  <div class="lightbox-tile" id="lbTile"><span class="lightbox-cap" id="lbCap"></span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const CATEGORIES = [
+  {name:"Burger Patties", icon:"🍔", count:"8 items", grad:"linear-gradient(135deg,#E91E63,#8B003A)"},
+  {name:"Nuggets", icon:"🍗", count:"6 items", grad:"linear-gradient(135deg,#FFC107,#E91E63)"},
+  {name:"Boneless Chicken", icon:"🍖", count:"10 items", grad:"linear-gradient(135deg,#8B003A,#E91E63)"},
+  {name:"Chicken Sausages", icon:"🌭", count:"5 items", grad:"linear-gradient(135deg,#E91E63,#FFC107)"},
+  {name:"Frozen Parathas", icon:"🫓", count:"7 items", grad:"linear-gradient(135deg,#FFC107,#8B003A)"},
+  {name:"Sauces & Garlic Paste", icon:"🧄", count:"9 items", grad:"linear-gradient(135deg,#8B003A,#FFC107)"},
+];
+
+const PRODUCTS = [
+  {id:1, name:"Zinger Burger Patty", cat:"Burger Patties", emoji:"🍔", weight:"500g (Pack of 6)", price:650, rating:5, stock:"in", ribbon:"best", desc:"Crispy-coated chicken breast patties, breaded and ready to fry or bake in minutes."},
+  {id:2, name:"Golden Crunch Nuggets", cat:"Nuggets", emoji:"🍗", weight:"400g (24 pcs)", price:520, rating:5, stock:"in", ribbon:"pop", desc:"Bite-sized nuggets with a golden, crunchy coating — a family favorite for lunchboxes."},
+  {id:3, name:"Premium Boneless Cubes", cat:"Boneless Chicken", emoji:"🍖", weight:"1kg", price:890, rating:4, stock:"in", ribbon:"", desc:"Hand-trimmed boneless chicken cubes, perfect for curries, karahi and stir-fry."},
+  {id:4, name:"Chicken Frank Sausages", cat:"Chicken Sausages", emoji:"🌭", weight:"340g (10 pcs)", price:480, rating:4, stock:"low", ribbon:"new", desc:"Smoky, juicy chicken franks — great for breakfast, hot dogs or grilling."},
+  {id:5, name:"Butter Garlic Paratha", cat:"Frozen Parathas", emoji:"🫓", weight:"5 pcs", price:340, rating:5, stock:"in", ribbon:"", desc:"Flaky, layered parathas brushed with butter and garlic — ready in 2 minutes."},
+  {id:6, name:"Peri Peri Garlic Sauce", cat:"Sauces & Garlic Paste", emoji:"🧄", weight:"250g Jar", price:290, rating:4, stock:"in", ribbon:"", desc:"Bold peri peri garlic sauce, made to pair with every Chickmania product."},
+  {id:7, name:"Spicy Wings Marinated", cat:"Boneless Chicken", emoji:"🍗", weight:"1kg", price:750, rating:5, stock:"in", ribbon:"best", desc:"Pre-marinated spicy chicken wings, oven or air-fryer ready straight from frozen."},
+  {id:8, name:"Classic Beef-Style Patty", cat:"Burger Patties", emoji:"🍔", weight:"500g (Pack of 6)", price:680, rating:4, stock:"low", ribbon:"pop", desc:"Juicy, char-grilled flavor chicken patties for the ultimate homemade burger night."},
+];
+
+const WHY = [
+  {icon:"👑", title:"Premium Quality", text:"Only top-grade halal poultry makes it into a Chickmania pack — no compromises."},
+  {icon:"❄️", title:"Frozen Fresh", text:"Blast-frozen within hours of preparation to lock in flavor and nutrition."},
+  {icon:"🧼", title:"Hygienically Prepared", text:"Prepared in HACCP-aligned kitchens with strict cleanliness standards."},
+  {icon:"💰", title:"Affordable Prices", text:"Restaurant-quality taste at prices that make sense for everyday families."},
+  {icon:"🚚", title:"Fast Delivery", text:"Cold-chain delivery riders keep every pack frozen until it reaches your door."},
+  {icon:"✅", title:"100% Quality Checked", text:"Every batch is inspected and tested before it ever leaves our facility."},
+];
+
+const REVIEWS = [
+  {name:"Ayesha Khan", loc:"Peshawar", stars:5, text:"The nuggets taste better than most restaurants! My kids ask for Chickmania every week now."},
+  {name:"Bilal Ahmed", loc:"Lahore", stars:5, text:"Delivery was fast and everything arrived still frozen solid. Packaging is genuinely premium."},
+  {name:"Sana Tariq", loc:"Islamabad", stars:4, text:"Loved the boneless cubes for karahi — so convenient on busy weeknights."},
+  {name:"Usman Raza", loc:"Karachi", stars:5, text:"Ordered on WhatsApp and got a reply in minutes. Smooth experience start to finish."},
+  {name:"Hira Malik", loc:"Peshawar", stars:5, text:"The parathas are flakier than the ones from our local bakery. Freezer staple now."},
+];
+
+const GALLERY = [
+  {icon:"🍔",h:220,grad:"linear-gradient(160deg,#E91E63,#8B003A)",cap:"Fresh from the fryer"},
+  {icon:"🧊",h:170,grad:"linear-gradient(160deg,#8B003A,#2b0a17)",cap:"Blast-frozen for freshness"},
+  {icon:"🍗",h:260,grad:"linear-gradient(160deg,#FFC107,#E91E63)",cap:"Golden crunch nuggets"},
+  {icon:"👨‍🍳",h:200,grad:"linear-gradient(160deg,#8B003A,#E91E63)",cap:"Our kitchen team at work"},
+  {icon:"🌭",h:190,grad:"linear-gradient(160deg,#E91E63,#FFC107)",cap:"Smoky chicken sausages"},
+  {icon:"👨‍👩‍👧",h:240,grad:"linear-gradient(160deg,#FFC107,#8B003A)",cap:"Family dinner, sorted"},
+  {icon:"🫓",h:180,grad:"linear-gradient(160deg,#8B003A,#FFC107)",cap:"Flaky butter parathas"},
+  {icon:"📦",h:230,grad:"linear-gradient(160deg,#E91E63,#2b0a17)",cap:"Sealed for freshness"},
+];
+
+const FAQS = [
+  {q:"Is Chickmania fully Halal certified?", a:"Yes — every product is prepared from certified halal poultry sources and processed under strict halal handling standards from farm to freezer."},
+  {q:"How should I store frozen products?", a:"Keep all Chickmania products in your freezer at -18°C or below. Once thawed, cook within 24 hours and never refreeze raw thawed chicken."},
+  {q:"What areas do you deliver to?", a:"We currently deliver across major cities in Pakistan with cold-chain vehicles. Enter your address at checkout to confirm delivery availability."},
+  {q:"Can I order in bulk for events?", a:"Absolutely. Message us on WhatsApp with your requirements and we'll prepare a custom bulk quote with delivery scheduling."},
+  {q:"What is your return policy?", a:"If a product arrives damaged or thawed, contact us within 24 hours with a photo and we'll replace it or refund you in full."},
+];
+
+/* ============================================================
+   RENDER FUNCTIONS
+   ============================================================ */
+function money(n){ return "Rs. " + n.toLocaleString(); }
+function stars(n){ return "★".repeat(n) + "☆".repeat(5-n); }
+function ribbonHTML(type){
+  if(type==="best") return '<div class="ribbon best">🔥 Best Seller</div>';
+  if(type==="pop") return '<div class="ribbon pop">⭐ Popular</div>';
+  if(type==="new") return '<div class="ribbon new">🆕 New</div>';
+  return "";
+}
+
+function renderCategories(){
+  const grid = document.getElementById("catGrid");
+  grid.innerHTML = CATEGORIES.map(c => `
+    <div class="cat-card reveal" onclick="location.href='products.html?cat=${encodeURIComponent(c.name)}'">
+      <div class="cat-icon">${c.icon}</div>
+      <h4>${c.name}</h4>
+      <p>${c.count}</p>
+    </div>
+  `).join("");
+
+  const fc = document.getElementById("footerCats");
+  fc.innerHTML = CATEGORIES.map(c=>`<li><a href="products.html?cat=${encodeURIComponent(c.name)}">${c.name}</a></li>`).join("");
+}
+
+let wishlist = new Set();
+let cart = []; // {id, qty}
+
+function productCardHTML(p){
+  const isWished = wishlist.has(p.id);
+  return `
+  <div class="prod-card reveal" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}">
+    <div class="prod-media">
+      ${ribbonHTML(p.ribbon)}
+      <button class="wish-btn ${isWished?'active':''}" onclick="toggleWish(${p.id}, this)" aria-label="Add to wishlist">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+      </button>
+      <span class="prod-emoji">${p.emoji}</span>
+      <button class="qv-btn" onclick="openQuickView(${p.id})">Quick View</button>
+    </div>
+    <div class="prod-body">
+      <span class="prod-cat">${p.cat}</span>
+      <h4>${p.name}</h4>
+      <div class="prod-meta"><span>${p.weight}</span><span class="stars">${stars(p.rating)}</span></div>
+      <div class="prod-price-row">
+        <span class="price">${money(p.price)}</span>
+        <span class="stock ${p.stock}">${p.stock==='in'?'In Stock':'Low Stock'}</span>
+      </div>
+      <div class="prod-actions">
+        <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
+        <a class="btn btn-wa" href="https://wa.me/923000000000?text=${encodeURIComponent('Hi Chickmania, I want to order: '+p.name+' ('+p.weight+') - '+money(p.price))}" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderProducts(){
+  // Home page shows the most-selling products only (best sellers / popular ribbons)
+  const grid = document.getElementById("prodGrid");
+  const mostSelling = PRODUCTS.filter(p => p.ribbon === "best" || p.ribbon === "pop");
+  grid.innerHTML = mostSelling.map(productCardHTML).join("");
+}
+
+function renderWhy(){
+  document.getElementById("whyGrid").innerHTML = WHY.map(w=>`
+    <div class="why-card reveal">
+      <div class="why-icon">${w.icon}</div>
+      <h4>${w.title}</h4>
+      <p>${w.text}</p>
+    </div>`).join("");
+}
+
+function renderCarousel(){
+  const bestSellers = PRODUCTS.filter(p=>p.ribbon==="best" || p.ribbon==="pop");
+  document.getElementById("carouselTrack").innerHTML = bestSellers.map(productCardHTML).join("");
+}
+
+function renderReviews(){
+  // duplicate the list so the marquee loop is seamless
+  const doubled = [...REVIEWS, ...REVIEWS];
+  document.getElementById("reviewTrack").innerHTML = doubled.map(r=>`
+    <div class="review-card">
+      <div class="review-top">
+        <div class="avatar">${r.name.split(" ").map(w=>w[0]).join("")}</div>
+        <div><div class="review-name">${r.name}</div><div class="review-loc">${r.loc}</div></div>
+      </div>
+      <div class="stars" style="margin-bottom:10px;">${stars(r.stars)}</div>
+      <p>"${r.text}"</p>
+    </div>`).join("");
+}
+
+function renderGallery(){
+  document.getElementById("masonryGrid").innerHTML = GALLERY.map((g,i)=>`
+    <div class="mason-item reveal" data-cap="${g.cap}" onclick="openLightbox(${i})">
+      <div class="tile" style="height:${g.h}px; background:${g.grad};">${g.icon}</div>
+    </div>`).join("");
+}
+
+function renderFAQ(){
+  document.getElementById("faqList").innerHTML = FAQS.map((f,i)=>`
+    <div class="faq-item reveal" data-i="${i}">
+      <div class="faq-q" onclick="toggleFAQ(${i})"><span>${f.q}</span><span class="plus">+</span></div>
+      <div class="faq-a"><p>${f.a}</p></div>
+    </div>`).join("");
+}
+window.toggleFAQ = function(i){
+  const item = document.querySelector(`.faq-item[data-i="${i}"]`);
+  const answer = item.querySelector(".faq-a");
+  const isOpen = item.classList.contains("open");
+  document.querySelectorAll(".faq-item").forEach(el=>{
+    el.classList.remove("open");
+    el.querySelector(".faq-a").style.maxHeight = null;
+  });
+  if(!isOpen){
+    item.classList.add("open");
+    answer.style.maxHeight = answer.scrollHeight + "px";
+  }
+};
+
+/* ============================================================
+   WISHLIST / CART
+   ============================================================ */
+window.toggleWish = function(id, btn){
+  if(wishlist.has(id)){ wishlist.delete(id); btn.classList.remove("active"); }
+  else { wishlist.add(id); btn.classList.add("active"); }
+  document.getElementById("wishCount").textContent = wishlist.size;
+};
+
+window.addToCart = function(id){
+  const existing = cart.find(c=>c.id===id);
+  if(existing) existing.qty++;
+  else cart.push({id, qty:1});
+  updateCartUI();
+  openCart();
+};
+
+window.changeQty = function(id, delta){
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+};
+
+window.removeFromCart = function(id){
+  cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+};
+
+function updateCartUI(){
+  const totalItems = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById("cartCount").textContent = totalItems;
+  const body = document.getElementById("cartBody");
+  if(cart.length===0){
+    body.innerHTML = `<div class="empty-cart">Your cart is empty.<br>Add some frozen favorites!</div>`;
+  } else {
+    body.innerHTML = cart.map(c=>{
+      const p = PRODUCTS.find(pp=>pp.id===c.id);
+      return `
+      <div class="cart-item">
+        <div class="cart-thumb">${p.emoji}</div>
+        <div style="flex:1;">
+          <div class="ci-name">${p.name}</div>
+          <div class="ci-price">${money(p.price)} x ${c.qty}</div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${p.id},-1)">−</button>
+            <span>${c.qty}</span>
+            <button onclick="changeQty(${p.id},1)">+</button>
+          </div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart(${p.id})">✕</button>
+      </div>`;
+    }).join("");
+  }
+  const subtotal = cart.reduce((s,c)=>{
+    const p = PRODUCTS.find(pp=>pp.id===c.id);
+    return s + p.price*c.qty;
+  },0);
+  document.getElementById("cartSubtotal").textContent = money(subtotal);
+  const msg = cart.map(c=>{
+    const p = PRODUCTS.find(pp=>pp.id===c.id);
+    return `${p.name} x${c.qty} (${money(p.price*c.qty)})`;
+  }).join("%0A") + `%0A%0ATotal: ${money(subtotal)}`;
+  document.getElementById("waCheckout").href = `https://wa.me/923000000000?text=${encodeURIComponent('Hi Chickmania, I would like to order:')}%0A${msg}`;
+}
+
+function openCart(){ document.getElementById("cartDrawer").classList.add("open"); }
+function closeCart(){ document.getElementById("cartDrawer").classList.remove("open"); }
+document.getElementById("cartToggle").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+
+/* ============================================================
+   QUICK VIEW MODAL
+   ============================================================ */
+window.openQuickView = function(id){
+  const p = PRODUCTS.find(pp=>pp.id===id);
+  document.getElementById("qvMedia").textContent = p.emoji;
+  document.getElementById("qvCat").textContent = p.cat;
+  document.getElementById("qvName").textContent = p.name;
+  document.getElementById("qvStars").textContent = stars(p.rating);
+  document.getElementById("qvStock").textContent = p.stock==='in' ? '• In Stock' : '• Low Stock';
+  document.getElementById("qvPrice").textContent = money(p.price) + " / " + p.weight;
+  document.getElementById("qvDesc").textContent = p.desc;
+  document.getElementById("qvWa").href = `https://wa.me/923000000000?text=${encodeURIComponent('Hi Chickmania, I want to order: '+p.name+' ('+p.weight+') - '+money(p.price))}`;
+  document.getElementById("qvAddCart").onclick = ()=>{ addToCart(p.id); closeQuickView(); };
+  document.getElementById("quickViewModal").classList.add("show");
+};
+function closeQuickView(){ document.getElementById("quickViewModal").classList.remove("show"); }
+document.getElementById("qvClose").addEventListener("click", closeQuickView);
+document.getElementById("quickViewModal").addEventListener("click", e=>{ if(e.target.id==="quickViewModal") closeQuickView(); });
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+window.openLightbox = function(i){
+  const g = GALLERY[i];
+  const tile = document.getElementById("lbTile");
+  tile.style.background = g.grad;
+  tile.innerHTML = g.icon + `<span class="lightbox-cap">${g.cap}</span>`;
+  document.getElementById("lightbox").classList.add("show");
+};
+document.getElementById("lbClose").addEventListener("click", ()=> document.getElementById("lightbox").classList.remove("show"));
+document.getElementById("lightbox").addEventListener("click", e=>{ if(e.target.id==="lightbox") e.currentTarget.classList.remove("show"); });
+
+/* ============================================================
+   NAV / HEADER BEHAVIOR
+   ============================================================ */
+const header = document.getElementById("siteHeader");
+window.addEventListener("scroll", ()=>{
+  header.classList.toggle("solid", window.scrollY > 60);
+  document.getElementById("backTop").classList.toggle("show", window.scrollY > 500);
+});
+
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const overlay = document.getElementById("overlay");
+function openMobileMenu(){ mobileMenu.classList.add("open"); overlay.classList.add("show"); }
+function closeMobileMenu(){ mobileMenu.classList.remove("open"); overlay.classList.remove("show"); }
+hamburgerBtn.addEventListener("click", openMobileMenu);
+document.getElementById("mmClose").addEventListener("click", closeMobileMenu);
+overlay.addEventListener("click", closeMobileMenu);
+mobileMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click", closeMobileMenu));
+
+document.getElementById("backTop").addEventListener("click", ()=> window.scrollTo({top:0, behavior:"smooth"}));
+
+/* search toggle — redirects to the full products page with the query prefilled */
+const searchToggle = document.getElementById("searchToggle");
+const searchPanel = document.getElementById("searchPanel");
+searchToggle.addEventListener("click", ()=>{
+  searchPanel.style.display = searchPanel.style.display==="none" ? "block" : "none";
+  if(searchPanel.style.display==="block") document.getElementById("navSearchInput").focus();
+});
+document.getElementById("navSearchInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter" && this.value.trim().length){
+    location.href = "products.html?q=" + encodeURIComponent(this.value.trim());
+  }
+});
+
+/* wishlist icon in nav goes to the products page */
+document.getElementById("wishToggle").addEventListener("click", ()=>{
+  location.href = "products.html";
+});
+
+/* theme toggle */
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.addEventListener("click", ()=>{
+  const html = document.documentElement;
+  const dark = html.getAttribute("data-theme")==="dark";
+  html.setAttribute("data-theme", dark ? "light" : "dark");
+});
+
+/* ============================================================
+   HERO VIDEO FALLBACK HANDLING
+   ============================================================ */
+const heroVideo = document.getElementById("heroVideo");
+const fallbackBg = document.getElementById("fallbackBg");
+fallbackBg.style.opacity = "0";
+heroVideo.addEventListener("canplay", ()=>{ fallbackBg.style.opacity = "0"; });
+heroVideo.addEventListener("error", ()=>{ heroVideo.style.display="none"; fallbackBg.style.opacity="1"; });
+setTimeout(()=>{ if(heroVideo.readyState < 2){ heroVideo.style.display="none"; fallbackBg.style.opacity="1"; } }, 3500);
+
+/* floating steam particles for hero */
+(function initSteam(){
+  const hero = document.querySelector(".hero-media");
+  for(let i=0;i<10;i++){
+    const s = document.createElement("div");
+    s.className = "steam";
+    const size = 60 + Math.random()*140;
+    s.style.width = size+"px"; s.style.height = size+"px";
+    s.style.left = (Math.random()*100)+"%";
+    s.style.animationDuration = (10+Math.random()*10)+"s";
+    s.style.animationDelay = (Math.random()*10)+"s";
+    hero.appendChild(s);
+  }
+})();
+
+/* ============================================================
+   BEST SELLERS CAROUSEL NAV
+   ============================================================ */
+document.getElementById("carPrev").addEventListener("click", ()=>{
+  document.getElementById("carouselTrack").scrollBy({left:-300, behavior:"smooth"});
+});
+document.getElementById("carNext").addEventListener("click", ()=>{
+  document.getElementById("carouselTrack").scrollBy({left:300, behavior:"smooth"});
+});
+
+/* ============================================================
+   CONTACT FORM
+   ============================================================ */
+document.getElementById("contactForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  document.getElementById("formMsg").classList.add("show");
+  this.reset();
+  setTimeout(()=> document.getElementById("formMsg").classList.remove("show"), 4000);
+});
+
+/* ============================================================
+   INIT RENDER
+   ============================================================ */
+renderCategories();
+renderProducts();
+renderWhy();
+renderCarousel();
+renderReviews();
+renderGallery();
+renderFAQ();
+updateCartUI();
+
+/* ============================================================
+   LOADER
+   ============================================================ */
+window.addEventListener("load", ()=>{
+  setTimeout(()=> document.getElementById("loader").classList.add("hide"), 500);
+});
+
+/* ============================================================
+   GSAP SCROLL ANIMATIONS
+   ============================================================ */
+gsap.registerPlugin(ScrollTrigger);
+
+// Hero entrance
+gsap.timeline({delay:0.3})
+  .to(".hero-badge", {opacity:1, y:0, duration:0.6})
+  .from(".hero-logo-mark", {opacity:0, y:20, duration:0.6}, "-=0.3")
+  .from(".hero h1", {opacity:0, y:40, duration:0.8}, "-=0.3")
+  .from(".hero .sub", {opacity:0, y:30, duration:0.7}, "-=0.5")
+  .from(".hero-actions", {opacity:0, y:30, duration:0.6}, "-=0.4")
+  .from(".trust-row", {opacity:0, y:20, duration:0.6}, "-=0.3");
+
+gsap.set(".hero-badge", {opacity:0, y:-10});
+
+// Generic reveal for elements with .reveal class (batched, runs after render)
+function setupReveals(){
+  document.querySelectorAll(".reveal").forEach(el=>{
+    gsap.fromTo(el, {opacity:0, y:46}, {
+      opacity:1, y:0, duration:0.9, ease:"power3.out",
+      scrollTrigger:{trigger:el, start:"top 88%", toggleActions:"play none none none"}
+    });
+  });
+}
+setupReveals();
+
+// Counters
+function animateCounters(){
+  document.querySelectorAll(".counter-card .num").forEach(el=>{
+    const target = parseFloat(el.dataset.target);
+    const suffix = el.dataset.suffix || "";
+    ScrollTrigger.create({
+      trigger: el, start:"top 90%", once:true,
+      onEnter:()=>{
+        let obj = {val:0};
+        gsap.to(obj, {
+          val: target, duration:1.8, ease:"power2.out",
+          onUpdate:()=>{ el.textContent = Math.floor(obj.val) + suffix; }
+        });
+      }
+    });
+  });
+}
+animateCounters();
+
+// Delivery step-line progress
+document.querySelectorAll(".step-line i").forEach(line=>{
+  ScrollTrigger.create({
+    trigger: line, start:"top 85%", once:true,
+    onEnter:()=>{ line.style.width = "100%"; }
+  });
+});
+
+// Parallax on hero content
+gsap.to(".hero-content", {
+  yPercent: 18, opacity: 0.4, ease:"none",
+  scrollTrigger:{ trigger:".hero", start:"top top", end:"bottom top", scrub:true }
+});
+</script>
+</body>
+</html>

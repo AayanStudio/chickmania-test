@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All Products | Chickmania</title>
+<meta name="description" content="Browse the full Chickmania catalog — burger patties, nuggets, boneless chicken, sausages, parathas and sauces. Search and filter to find your favorites.">
+<meta name="theme-color" content="#8B003A">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --primary:#E91E63;
+  --primary-dim:#c81753;
+  --secondary:#8B003A;
+  --bg:#FFF7FA;
+  --white:#FFFFFF;
+  --text:#222222;
+  --accent:#FFC107;
+  --ink:#2b0a17;
+  --frost:#eaf7fb;
+  --line:rgba(139,0,58,0.12);
+  --glass: rgba(255,255,255,0.85);
+  --glass-brd: rgba(255,255,255,0.65);
+  --shadow-sm: 0 6px 18px rgba(139,0,58,0.10);
+  --shadow-md: 0 16px 40px rgba(139,0,58,0.14);
+  --shadow-lg: 0 30px 70px rgba(139,0,58,0.22);
+  --radius:18px;
+  --radius-lg:28px;
+  --grad-primary: linear-gradient(135deg,var(--primary) 0%,var(--secondary) 100%);
+  --font-display:"Fraunces", Georgia, serif;
+  --font-body:"Manrope", -apple-system, sans-serif;
+  --container: 1240px;
+  --nav-h: 84px;
+}
+html[data-theme="dark"]{
+  --bg:#1a0610; --white:#2a0d1a; --text:#f6e9ee; --frost:#2a1420;
+  --line:rgba(255,199,215,0.14); --glass: rgba(45,10,25,0.85); --glass-brd: rgba(255,255,255,0.10);
+  --shadow-sm: 0 6px 18px rgba(0,0,0,0.35); --shadow-md: 0 16px 40px rgba(0,0,0,0.4); --shadow-lg: 0 30px 70px rgba(0,0,0,0.55);
+}
+*,*::before,*::after{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font-body); background:var(--bg); color:var(--text); overflow-x:hidden; -webkit-font-smoothing:antialiased;}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit;}
+ul{list-style:none;}
+input,textarea,select{font-family:inherit; font-size:1rem;}
+.container{max-width:var(--container); margin:0 auto; padding:0 24px;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; line-height:1.08; letter-spacing:-0.01em;}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--secondary); background:rgba(233,30,99,0.08); padding:7px 16px; border-radius:100px; border:1px solid var(--line);
+}
+.btn{display:inline-flex; align-items:center; gap:10px; justify-content:center; padding:16px 30px; border-radius:100px; font-weight:700; font-size:0.98rem; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; white-space:nowrap;}
+.btn-primary{background:var(--grad-primary); color:#fff; box-shadow:0 12px 30px rgba(233,30,99,0.38);}
+.btn-primary:hover{transform:translateY(-4px) scale(1.02);}
+.btn-wa{background:#25D366; color:#fff;}
+.btn-wa:hover{transform:translateY(-4px) scale(1.02);}
+.glass{background:var(--glass); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border:1px solid var(--glass-brd); border-radius:var(--radius); box-shadow:var(--shadow-sm);}
+
+/* NAV (matches home) */
+header{position:sticky; top:0; left:0; right:0; z-index:400; padding:14px 0; background:var(--glass); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); box-shadow:var(--shadow-sm); border-bottom:1px solid var(--line);}
+header .container{display:flex; align-items:center; justify-content:space-between;}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.5rem; color:var(--secondary); letter-spacing:-0.02em;}
+html[data-theme="dark"] .logo{color:#ffdce8;}
+.logo .dot{width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,193,7,0.25);}
+nav ul{display:flex; align-items:center; gap:34px;}
+nav ul a{font-weight:600; font-size:0.95rem; color:var(--text); position:relative; padding:6px 0;}
+nav ul a.active{color:var(--primary);}
+nav ul a::after{content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--accent); transition:width .3s ease;}
+nav ul a:hover::after{width:100%;}
+.nav-actions{display:flex; align-items:center; gap:14px;}
+.icon-btn{width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(139,0,58,0.08); color:var(--secondary); position:relative; transition:.3s ease;}
+.icon-btn:hover{background:var(--primary); color:#fff; transform:translateY(-2px);}
+.icon-btn svg{width:19px; height:19px;}
+.badge-count{position:absolute; top:-4px; right:-4px; background:var(--accent); color:var(--secondary); font-size:0.65rem; font-weight:800; width:19px; height:19px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--white);}
+.hamburger{display:none; width:42px; height:42px; border-radius:12px; align-items:center; justify-content:center; background:rgba(139,0,58,0.08); color:var(--secondary);}
+.mobile-menu{position:fixed; top:0; right:-100%; width:min(340px,86vw); height:100vh; z-index:600; background:var(--white); box-shadow:var(--shadow-lg); padding:30px 26px; transition:right .45s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column; gap:26px;}
+.mobile-menu.open{right:0;}
+.mobile-menu ul{display:flex; flex-direction:column; gap:6px;}
+.mobile-menu ul a{display:block; padding:14px 6px; font-weight:700; font-size:1.1rem; border-bottom:1px solid var(--line);}
+.mm-close{align-self:flex-end; width:40px; height:40px; border-radius:50%; background:var(--bg); display:flex; align-items:center; justify-content:center;}
+.overlay{position:fixed; inset:0; background:rgba(10,0,5,0.5); z-index:550; opacity:0; visibility:hidden; transition:.35s ease;}
+.overlay.show{opacity:1; visibility:visible;}
+
+/* PAGE HEADER */
+.page-hero{background:var(--grad-primary); color:#fff; padding:60px 0 44px; position:relative; overflow:hidden;}
+.page-hero::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 85% 20%, rgba(255,193,7,0.35), transparent 55%);}
+.page-hero .container{position:relative; z-index:1;}
+.page-hero h1{font-size:clamp(2rem,4vw,2.9rem); margin-bottom:10px;}
+.page-hero p{opacity:0.9; font-size:1.02rem; max-width:560px;}
+.breadcrumb{font-size:0.85rem; opacity:0.85; margin-bottom:14px; display:flex; gap:8px; align-items:center;}
+
+main{padding:50px 0 100px;}
+
+/* TOOLBAR */
+.toolbar{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin-bottom:32px;}
+.filter-pills{display:flex; gap:10px; flex-wrap:wrap;}
+.pill{padding:10px 20px; border-radius:100px; font-weight:700; font-size:0.85rem; background:var(--white); border:1.5px solid var(--line); box-shadow:var(--shadow-sm); transition:.3s ease;}
+.pill.active, .pill:hover{background:var(--grad-primary); color:#fff; border-color:transparent;}
+.search-box{display:flex; align-items:center; gap:8px; background:var(--white); border:1.5px solid var(--line); border-radius:100px; padding:12px 20px; min-width:280px; box-shadow:var(--shadow-sm);}
+.search-box input{border:none; outline:none; background:none; width:100%; color:var(--text); font-size:0.95rem;}
+.search-box svg{width:18px; height:18px; opacity:0.5; flex-shrink:0;}
+.search-box .clear-btn{opacity:0.5; font-size:1.1rem; line-height:1; padding:2px 4px; display:none;}
+.search-box.has-val .clear-btn{display:block;}
+.result-count{font-size:0.88rem; opacity:0.65; margin-bottom:22px;}
+.sort-select{background:var(--white); border:1.5px solid var(--line); border-radius:100px; padding:11px 18px; font-weight:700; font-size:0.85rem; box-shadow:var(--shadow-sm); color:var(--text);}
+
+.prod-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:26px;}
+.prod-card{position:relative; background:var(--white); border-radius:var(--radius); overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow-sm); transition:transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s ease; display:flex; flex-direction:column;}
+.prod-card:hover{transform:translateY(-10px); box-shadow:var(--shadow-lg);}
+.prod-media{position:relative; aspect-ratio:1/0.9; display:flex; align-items:center; justify-content:center; background:linear-gradient(150deg,var(--frost) 0%, #ffffff 60%); overflow:hidden;}
+.prod-emoji{font-size:4rem; filter:drop-shadow(0 14px 18px rgba(139,0,58,0.25)); position:relative; z-index:1; transition:transform .5s ease;}
+.prod-card:hover .prod-emoji{transform:scale(1.12) rotate(-4deg);}
+.ribbon{position:absolute; top:14px; left:-6px; z-index:2; font-size:0.68rem; font-weight:800; letter-spacing:0.03em; padding:6px 14px 6px 18px; color:#fff; box-shadow:0 6px 14px rgba(0,0,0,0.18); clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%);}
+.ribbon.best{background:linear-gradient(90deg,#ff7a45,#ff3d3d);}
+.ribbon.pop{background:linear-gradient(90deg,var(--accent),#ff9800); color:#5c3a00;}
+.ribbon.new{background:linear-gradient(90deg,#2ecc71,#0fa968);}
+.wish-btn{position:absolute; top:12px; right:12px; z-index:3; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.85); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; transition:.3s ease; box-shadow:var(--shadow-sm);}
+.wish-btn svg{width:18px; height:18px; stroke:var(--secondary); fill:none; transition:.3s ease;}
+.wish-btn.active svg{fill:var(--primary); stroke:var(--primary);}
+.wish-btn:hover{transform:scale(1.12);}
+.qv-btn{position:absolute; left:50%; bottom:-50px; transform:translateX(-50%); z-index:3; background:var(--ink); color:#fff; font-size:0.78rem; font-weight:700; padding:9px 18px; border-radius:100px; transition:bottom .4s cubic-bezier(.2,.8,.2,1); white-space:nowrap;}
+.prod-media:hover .qv-btn{bottom:14px;}
+.prod-body{padding:20px 20px 22px; display:flex; flex-direction:column; gap:10px; flex:1;}
+.prod-cat{font-size:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:var(--primary);}
+.prod-body h4{font-size:1.08rem; font-weight:700; font-family:var(--font-body);}
+.prod-meta{display:flex; align-items:center; justify-content:space-between; font-size:0.82rem; opacity:0.7;}
+.stars{color:var(--accent); font-size:0.82rem; letter-spacing:1px;}
+.prod-price-row{display:flex; align-items:baseline; justify-content:space-between; margin-top:2px;}
+.price{font-size:1.3rem; font-weight:800; color:var(--secondary); font-family:var(--font-display);}
+.stock{font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:100px;}
+.stock.in{background:rgba(46,204,113,0.14); color:#1a9e58;}
+.stock.low{background:rgba(255,193,7,0.18); color:#a56b00;}
+.prod-actions{display:flex; gap:8px; margin-top:8px;}
+.prod-actions .btn{flex:1; padding:12px 10px; font-size:0.78rem;}
+.prod-actions .btn-primary{background:var(--grad-primary); color:#fff; box-shadow:none;}
+.prod-actions .btn-wa{background:#25D366; color:#fff; box-shadow:none;}
+.no-results{grid-column:1/-1; text-align:center; opacity:0.65; padding:70px 20px;}
+.no-results .big{font-size:3rem; margin-bottom:14px;}
+
+/* CART DRAWER + MODALS (same as home) */
+.drawer{position:fixed; top:0; right:-100%; width:min(400px,92vw); height:100vh; background:var(--white); z-index:700; box-shadow:var(--shadow-lg); transition:right .45s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column;}
+.drawer.open{right:0;}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--line);}
+.drawer-head h4{font-size:1.2rem;}
+.drawer-body{flex:1; overflow-y:auto; padding:20px 24px; display:flex; flex-direction:column; gap:16px;}
+.cart-item{display:flex; gap:14px; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--line);}
+.cart-thumb{width:56px; height:56px; border-radius:12px; background:var(--frost); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0;}
+.cart-item .ci-name{font-weight:700; font-size:0.92rem;}
+.cart-item .ci-price{font-size:0.82rem; opacity:0.65;}
+.qty-ctrl{display:flex; align-items:center; gap:8px; margin-top:6px;}
+.qty-ctrl button{width:24px; height:24px; border-radius:50%; background:var(--frost); font-weight:800;}
+.ci-remove{margin-left:auto; opacity:0.5;}
+.ci-remove:hover{opacity:1; color:var(--primary);}
+.drawer-foot{padding:22px 24px; border-top:1px solid var(--line); display:flex; flex-direction:column; gap:12px;}
+.subtotal-row{display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem;}
+.empty-cart{text-align:center; opacity:0.6; padding:40px 10px; font-size:0.9rem;}
+.modal-bg{position:fixed; inset:0; background:rgba(20,3,10,0.6); z-index:800; display:flex; align-items:center; justify-content:center; opacity:0; visibility:hidden; transition:.35s ease; padding:20px;}
+.modal-bg.show{opacity:1; visibility:visible;}
+.modal-box{background:var(--white); border-radius:var(--radius-lg); max-width:640px; width:100%; padding:36px; position:relative; transform:scale(0.9); transition:.35s cubic-bezier(.2,.8,.2,1); display:grid; grid-template-columns:1fr 1.2fr; gap:28px;}
+.modal-bg.show .modal-box{transform:scale(1);}
+.modal-close{position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:50%; background:var(--frost); display:flex; align-items:center; justify-content:center;}
+.modal-media{aspect-ratio:1; border-radius:var(--radius); background:linear-gradient(150deg,var(--frost),#fff); display:flex; align-items:center; justify-content:center; font-size:5rem;}
+.modal-info h3{font-size:1.4rem; margin-bottom:8px;}
+.modal-info .price{font-size:1.6rem; display:block; margin:10px 0;}
+.modal-info p.desc{font-size:0.9rem; opacity:0.7; line-height:1.65; margin-bottom:16px;}
+.modal-actions{display:flex; gap:10px;}
+.float-wa{position:fixed; bottom:28px; left:28px; z-index:300; width:64px; height:64px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 34px rgba(37,211,102,0.5);}
+.float-wa svg{width:32px; height:32px;}
+
+footer{background:var(--ink); color:#f6e6ec; padding:50px 0 24px; margin-top:40px;}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; opacity:0.6; flex-wrap:wrap; gap:10px;}
+footer .logo{color:#fff; margin-bottom:16px;}
+
+@media (max-width:1100px){ .prod-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:860px){
+  nav, .nav-actions .icon-btn.desktop-only{display:none;}
+  .hamburger{display:flex;}
+}
+@media (max-width:640px){
+  .prod-grid{grid-template-columns:1fr 1fr;}
+  .toolbar{flex-direction:column; align-items:stretch;}
+  .search-box{min-width:0;}
+  .modal-box{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header id="siteHeader">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="dot"></span> Chickmania</a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" class="active">Products</a></li>
+        <li><a href="index.html#categories">Categories</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#reviews">Reviews</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn desktop-only" id="themeToggle" aria-label="Toggle dark mode">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <a href="https://wa.me/923000000000" target="_blank" class="icon-btn desktop-only" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1112 20.2z"/></svg>
+      </a>
+      <button class="icon-btn" id="cartToggle" aria-label="Cart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 002 1.6h9.7a2 2 0 002-1.6L23 6H6"/></svg>
+        <span class="badge-count" id="cartCount">0</span>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mm-close" id="mmClose">✕</button>
+  <a href="index.html" class="logo" style="color:var(--secondary);"><span class="dot"></span> Chickmania</a>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="index.html#categories">Categories</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#reviews">Reviews</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/923000000000" target="_blank" class="btn btn-wa" style="width:100%;">📲 Order on WhatsApp</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Products</span></div>
+    <h1>All Products</h1>
+    <p>Browse the full Chickmania freezer — search by name or filter by category to find exactly what you're craving.</p>
+  </div>
+</div>
+
+<main>
+  <div class="container">
+    <div class="toolbar">
+      <div class="filter-pills" id="filterPills"></div>
+      <div class="search-box" id="searchBoxWrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input type="text" id="productSearch" placeholder="Search nuggets, patties, sausages...">
+        <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+      <p class="result-count" id="resultCount"></p>
+      <select class="sort-select" id="sortSelect">
+        <option value="default">Sort: Featured</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="rating">Rating: High to Low</option>
+        <option value="name">Name: A to Z</option>
+      </select>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo"><span class="dot" style="width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block;"></span> Chickmania</a>
+    <div class="footer-bottom">
+      <span>© 2026 Chickmania. All rights reserved.</span>
+      <span>Made with 🧊 for chicken lovers everywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/923000000000" target="_blank" class="float-wa" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.05 4.91A9.816 9.816 0 0012.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zm-7.01 15.24h-.01a8.23 8.23 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.83c0 4.55-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+</a>
+
+<!-- CART DRAWER -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h4>Your Cart</h4><button id="cartClose" style="font-size:1.3rem;">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="subtotal-row"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
+    <a class="btn btn-wa" id="waCheckout" style="width:100%;" target="_blank">📲 Checkout on WhatsApp</a>
+  </div>
+</div>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal-bg" id="quickViewModal">
+  <div class="modal-box">
+    <button class="modal-close" id="qvClose">✕</button>
+    <div class="modal-media" id="qvMedia"></div>
+    <div class="modal-info">
+      <span class="prod-cat" id="qvCat"></span>
+      <h3 id="qvName"></h3>
+      <div class="prod-meta"><span class="stars" id="qvStars"></span><span id="qvStock"></span></div>
+      <span class="price" id="qvPrice"></span>
+      <p class="desc" id="qvDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="qvAddCart">Add to Cart</button>
+        <a class="btn btn-wa" id="qvWa" target="_blank">WhatsApp Order</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA (kept in sync with the home page catalog)
+   ============================================================ */
+const PRODUCTS = [
+  {id:1, name:"Zinger Burger Patty", cat:"Burger Patties", emoji:"🍔", weight:"500g (Pack of 6)", price:650, rating:5, stock:"in", ribbon:"best", desc:"Crispy-coated chicken breast patties, breaded and ready to fry or bake in minutes."},
+  {id:2, name:"Golden Crunch Nuggets", cat:"Nuggets", emoji:"🍗", weight:"400g (24 pcs)", price:520, rating:5, stock:"in", ribbon:"pop", desc:"Bite-sized nuggets with a golden, crunchy coating — a family favorite for lunchboxes."},
+  {id:3, name:"Premium Boneless Cubes", cat:"Boneless Chicken", emoji:"🍖", weight:"1kg", price:890, rating:4, stock:"in", ribbon:"", desc:"Hand-trimmed boneless chicken cubes, perfect for curries, karahi and stir-fry."},
+  {id:4, name:"Chicken Frank Sausages", cat:"Chicken Sausages", emoji:"🌭", weight:"340g (10 pcs)", price:480, rating:4, stock:"low", ribbon:"new", desc:"Smoky, juicy chicken franks — great for breakfast, hot dogs or grilling."},
+  {id:5, name:"Butter Garlic Paratha", cat:"Frozen Parathas", emoji:"🫓", weight:"5 pcs", price:340, rating:5, stock:"in", ribbon:"", desc:"Flaky, layered parathas brushed with butter and garlic — ready in 2 minutes."},
+  {id:6, name:"Peri Peri Garlic Sauce", cat:"Sauces & Garlic Paste", emoji:"🧄", weight:"250g Jar", price:290, rating:4, stock:"in", ribbon:"", desc:"Bold peri peri garlic sauce, made to pair with every Chickmania product."},
+  {id:7, name:"Spicy Wings Marinated", cat:"Boneless Chicken", emoji:"🍗", weight:"1kg", price:750, rating:5, stock:"in", ribbon:"best", desc:"Pre-marinated spicy chicken wings, oven or air-fryer ready straight from frozen."},
+  {id:8, name:"Classic Beef-Style Patty", cat:"Burger Patties", emoji:"🍔", weight:"500g (Pack of 6)", price:680, rating:4, stock:"low", ribbon:"pop", desc:"Juicy, char-grilled flavor chicken patties for the ultimate homemade burger night."},
+];
+
+function money(n){ return "Rs. " + n.toLocaleString(); }
+function stars(n){ return "★".repeat(n) + "☆".repeat(5-n); }
+function ribbonHTML(type){
+  if(type==="best") return '<div class="ribbon best">🔥 Best Seller</div>';
+  if(type==="pop") return '<div class="ribbon pop">⭐ Popular</div>';
+  if(type==="new") return '<div class="ribbon new">🆕 New</div>';
+  return "";
+}
+
+let wishlist = new Set();
+let cart = [];
+let currentFilter = "All";
+let currentSort = "default";
+
+function productCardHTML(p){
+  const isWished = wishlist.has(p.id);
+  return `
+  <div class="prod-card" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}">
+    <div class="prod-media">
+      ${ribbonHTML(p.ribbon)}
+      <button class="wish-btn ${isWished?'active':''}" onclick="toggleWish(${p.id}, this)" aria-label="Add to wishlist">
+        <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
+      </button>
+      <span class="prod-emoji">${p.emoji}</span>
+      <button class="qv-btn" onclick="openQuickView(${p.id})">Quick View</button>
+    </div>
+    <div class="prod-body">
+      <span class="prod-cat">${p.cat}</span>
+      <h4>${p.name}</h4>
+      <div class="prod-meta"><span>${p.weight}</span><span class="stars">${stars(p.rating)}</span></div>
+      <div class="prod-price-row">
+        <span class="price">${money(p.price)}</span>
+        <span class="stock ${p.stock}">${p.stock==='in'?'In Stock':'Low Stock'}</span>
+      </div>
+      <div class="prod-actions">
+        <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
+        <a class="btn btn-wa" href="https://wa.me/923000000000?text=${encodeURIComponent('Hi Chickmania, I want to order: '+p.name+' ('+p.weight+') - '+money(p.price))}" target="_blank">WhatsApp</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+function sortProducts(list){
+  const arr = [...list];
+  if(currentSort==="price-asc") arr.sort((a,b)=>a.price-b.price);
+  else if(currentSort==="price-desc") arr.sort((a,b)=>b.price-a.price);
+  else if(currentSort==="rating") arr.sort((a,b)=>b.rating-a.rating);
+  else if(currentSort==="name") arr.sort((a,b)=>a.name.localeCompare(b.name));
+  return arr;
+}
+
+function renderProducts(){
+  const grid = document.getElementById("prodGrid");
+  const searchVal = document.getElementById("productSearch").value.trim().toLowerCase();
+  document.getElementById("searchBoxWrap").classList.toggle("has-val", searchVal.length>0);
+
+  let filtered = PRODUCTS.filter(p=>{
+    const matchCat = currentFilter==="All" || p.cat===currentFilter;
+    const matchSearch = !searchVal ||
+      p.name.toLowerCase().includes(searchVal) ||
+      p.cat.toLowerCase().includes(searchVal) ||
+      p.desc.toLowerCase().includes(searchVal);
+    return matchCat && matchSearch;
+  });
+  filtered = sortProducts(filtered);
+
+  document.getElementById("resultCount").textContent =
+    `Showing ${filtered.length} of ${PRODUCTS.length} product${PRODUCTS.length===1?'':'s'}`;
+
+  grid.innerHTML = filtered.length ? filtered.map(productCardHTML).join("") :
+    `<div class="no-results"><div class="big">🔍</div><p>No products match "<strong>${searchVal || currentFilter}</strong>".</p><p style="margin-top:6px;">Try a different search term or category.</p></div>`;
+}
+
+function renderFilterPills(){
+  const cats = ["All", ...new Set(PRODUCTS.map(p=>p.cat))];
+  document.getElementById("filterPills").innerHTML = cats.map(c=>
+    `<button class="pill ${c===currentFilter?'active':''}" onclick="filterByCategory('${c.replace(/'/g,"\\'")}')">${c}</button>`
+  ).join("");
+}
+window.filterByCategory = function(cat){
+  currentFilter = cat;
+  renderFilterPills();
+  renderProducts();
+};
+
+document.getElementById("productSearch").addEventListener("input", renderProducts);
+document.getElementById("clearSearch").addEventListener("click", ()=>{
+  document.getElementById("productSearch").value = "";
+  renderProducts();
+  document.getElementById("productSearch").focus();
+});
+document.getElementById("sortSelect").addEventListener("change", function(){
+  currentSort = this.value;
+  renderProducts();
+});
+
+/* Prefill search/category from URL params coming from the home page */
+(function initFromQuery(){
+  const params = new URLSearchParams(location.search);
+  const q = params.get("q");
+  const cat = params.get("cat");
+  if(q) document.getElementById("productSearch").value = q;
+  if(cat && PRODUCTS.some(p=>p.cat===cat)) currentFilter = cat;
+})();
+
+/* ============================================================
+   WISHLIST / CART
+   ============================================================ */
+window.toggleWish = function(id, btn){
+  if(wishlist.has(id)){ wishlist.delete(id); btn.classList.remove("active"); }
+  else { wishlist.add(id); btn.classList.add("active"); }
+};
+
+window.addToCart = function(id){
+  const existing = cart.find(c=>c.id===id);
+  if(existing) existing.qty++;
+  else cart.push({id, qty:1});
+  updateCartUI();
+  openCart();
+};
+
+window.changeQty = function(id, delta){
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty += delta;
+  if(item.qty<=0) cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+};
+
+window.removeFromCart = function(id){
+  cart = cart.filter(c=>c.id!==id);
+  updateCartUI();
+};
+
+function updateCartUI(){
+  const totalItems = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById("cartCount").textContent = totalItems;
+  const body = document.getElementById("cartBody");
+  if(cart.length===0){
+    body.innerHTML = `<div class="empty-cart">Your cart is empty.<br>Add some frozen favorites!</div>`;
+  } else {
+    body.innerHTML = cart.map(c=>{
+      const p = PRODUCTS.find(pp=>pp.id===c.id);
+      return `
+      <div class="cart-item">
+        <div class="cart-thumb">${p.emoji}</div>
+        <div style="flex:1;">
+          <div class="ci-name">${p.name}</div>
+          <div class="ci-price">${money(p.price)} x ${c.qty}</div>
+          <div class="qty-ctrl">
+            <button onclick="changeQty(${p.id},-1)">−</button>
+            <span>${c.qty}</span>
+            <button onclick="changeQty(${p.id},1)">+</button>
+          </div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart(${p.id})">✕</button>
+      </div>`;
+    }).join("");
+  }
+  const subtotal = cart.reduce((s,c)=>{
+    const p = PRODUCTS.find(pp=>pp.id===c.id);
+    return s + p.price*c.qty;
+  },0);
+  document.getElementById("cartSubtotal").textContent = money(subtotal);
+  const msg = cart.map(c=>{
+    const p = PRODUCTS.find(pp=>pp.id===c.id);
+    return `${p.name} x${c.qty} (${money(p.price*c.qty)})`;
+  }).join("%0A") + `%0A%0ATotal: ${money(subtotal)}`;
+  document.getElementById("waCheckout").href = `https://wa.me/923000000000?text=${encodeURIComponent('Hi Chickmania, I would like to order:')}%0A${msg}`;
+}
+
+function openCart(){ document.getElementById("cartDrawer").classList.add("open"); }
+function closeCart(){ document.getElementById("cartDrawer").classList.remove("open"); }
+document.getElementById("cartToggle").addEventListener("click", openCart);
+document.getElementById("cartClose").addEventListener("click", closeCart);
+
+/* ============================================================
+   QUICK VIEW MODAL
+   ============================================================ */
+window.openQuickView = function(id){
+  const p = PRODUCTS.find(pp=>pp.id===id);
+  document.getElementById("qvMedia").textContent = p.emoji;
+  document.getElementById("qvCat").textContent = p.cat;
+  document.getElementById("qvName").textContent = p.name;
+  document.getElementById("qvStars").textContent = stars(p.rating);
+  document.getElementById("qvStock").textContent = p.stock==='in' ? '• In Stock' : '• Low Stock';
+  document.getElementById("qvPrice").textContent = money(p.price) + " / " + p.weight;
+  document.getElementById("qvDesc").textContent = p.desc;
+  document.getElementById("qvWa").href = `https://wa.me/923000000000?text=${encodeURIComponent('Hi Chickmania, I want to order: '+p.name+' ('+p.weight+') - '+money(p.price))}`;
+  document.getElementById("qvAddCart").onclick = ()=>{ addToCart(p.id); closeQuickView(); };
+  document.getElementById("quickViewModal").classList.add("show");
+};
+function closeQuickView(){ document.getElementById("quickViewModal").classList.remove("show"); }
+document.getElementById("qvClose").addEventListener("click", closeQuickView);
+document.getElementById("quickViewModal").addEventListener("click", e=>{ if(e.target.id==="quickViewModal") closeQuickView(); });
+
+/* ============================================================
+   NAV MOBILE / THEME
+   ============================================================ */
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileMenu = document.getElementById("mobileMenu");
+const overlay = document.getElementById("overlay");
+function openMobileMenu(){ mobileMenu.classList.add("open"); overlay.classList.add("show"); }
+function closeMobileMenu(){ mobileMenu.classList.remove("open"); overlay.classList.remove("show"); }
+hamburgerBtn.addEventListener("click", openMobileMenu);
+document.getElementById("mmClose").addEventListener("click", closeMobileMenu);
+overlay.addEventListener("click", closeMobileMenu);
+mobileMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click", closeMobileMenu));
+
+document.getElementById("themeToggle").addEventListener("click", ()=>{
+  const html = document.documentElement;
+  const dark = html.getAttribute("data-theme")==="dark";
+  html.setAttribute("data-theme", dark ? "light" : "dark");
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderFilterPills();
+renderProducts();
+updateCartUI();
+</script>
+</body>
+</html>
