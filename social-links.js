@@ -7,7 +7,7 @@
 const SOCIAL_LINKS = [
   {
     label: "Facebook",
-    url: "https://facebook.com/chickmania",
+    url: "https://www.facebook.com/profile.php?id=61592335995112",
     icon: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5H16l.5-3H13.5V8.2c0-.9.3-1.5 1.6-1.5H16.5V4.1C16.1 4 15 4 13.7 4 11 4 9.2 5.6 9.2 8.5v2H6.5v3H9.2V21h4.3z"/></svg>`
   },
   {
