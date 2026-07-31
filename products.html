@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>All Products | Chickmania</title>
-<meta name="description" content="Browse the full Chickmania catalog — burger patties, nuggets, boneless chicken, sausages, parathas and sauces. Search and filter to find your favorites.">
+<meta name="description" content="Browse the full Chickmania catalog — burger patties, kabab, kofta, boneless chicken, cheese, parathas and more. Search and filter to find your favorites.">
 <meta name="theme-color" content="#8B003A">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,7 +62,6 @@ h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; line-height:1.08; 
 .btn-wa:hover{transform:translateY(-4px) scale(1.02);}
 .glass{background:var(--glass); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border:1px solid var(--glass-brd); border-radius:var(--radius); box-shadow:var(--shadow-sm);}
 
-/* NAV (matches home) */
 header{position:sticky; top:0; left:0; right:0; z-index:400; padding:14px 0; background:var(--glass); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); box-shadow:var(--shadow-sm); border-bottom:1px solid var(--line);}
 header .container{display:flex; align-items:center; justify-content:space-between;}
 .logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.5rem; color:var(--secondary); letter-spacing:-0.02em;}
@@ -87,7 +86,6 @@ nav ul a:hover::after{width:100%;}
 .overlay{position:fixed; inset:0; background:rgba(10,0,5,0.5); z-index:550; opacity:0; visibility:hidden; transition:.35s ease;}
 .overlay.show{opacity:1; visibility:visible;}
 
-/* PAGE HEADER */
 .page-hero{background:var(--grad-primary); color:#fff; padding:60px 0 44px; position:relative; overflow:hidden;}
 .page-hero::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 85% 20%, rgba(255,193,7,0.35), transparent 55%);}
 .page-hero .container{position:relative; z-index:1;}
@@ -97,7 +95,6 @@ nav ul a:hover::after{width:100%;}
 
 main{padding:50px 0 100px;}
 
-/* TOOLBAR */
 .toolbar{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; margin-bottom:32px;}
 .filter-pills{display:flex; gap:10px; flex-wrap:wrap;}
 .pill{padding:10px 20px; border-radius:100px; font-weight:700; font-size:0.85rem; background:var(--white); border:1.5px solid var(--line); box-shadow:var(--shadow-sm); transition:.3s ease;}
@@ -115,7 +112,8 @@ main{padding:50px 0 100px;}
 .prod-card:hover{transform:translateY(-10px); box-shadow:var(--shadow-lg);}
 .prod-media{position:relative; aspect-ratio:1/0.9; display:flex; align-items:center; justify-content:center; background:linear-gradient(150deg,var(--frost) 0%, #ffffff 60%); overflow:hidden;}
 .prod-emoji{font-size:4rem; filter:drop-shadow(0 14px 18px rgba(139,0,58,0.25)); position:relative; z-index:1; transition:transform .5s ease;}
-.prod-card:hover .prod-emoji{transform:scale(1.12) rotate(-4deg);}
+.prod-media-img{width:70%; height:70%; object-fit:contain; position:relative; z-index:1; transition:transform .5s ease; filter:drop-shadow(0 14px 18px rgba(139,0,58,0.25));}
+.prod-card:hover .prod-emoji, .prod-card:hover .prod-media-img{transform:scale(1.12) rotate(-4deg);}
 .ribbon{position:absolute; top:14px; left:-6px; z-index:2; font-size:0.68rem; font-weight:800; letter-spacing:0.03em; padding:6px 14px 6px 18px; color:#fff; box-shadow:0 6px 14px rgba(0,0,0,0.18); clip-path:polygon(0 0,100% 0,92% 50%,100% 100%,0 100%);}
 .ribbon.best{background:linear-gradient(90deg,#ff7a45,#ff3d3d);}
 .ribbon.pop{background:linear-gradient(90deg,var(--accent),#ff9800); color:#5c3a00;}
@@ -143,14 +141,14 @@ main{padding:50px 0 100px;}
 .no-results{grid-column:1/-1; text-align:center; opacity:0.65; padding:70px 20px;}
 .no-results .big{font-size:3rem; margin-bottom:14px;}
 
-/* CART DRAWER + MODALS (same as home) */
 .drawer{position:fixed; top:0; right:-100%; width:min(400px,92vw); height:100vh; background:var(--white); z-index:700; box-shadow:var(--shadow-lg); transition:right .45s cubic-bezier(.2,.8,.2,1); display:flex; flex-direction:column;}
 .drawer.open{right:0;}
 .drawer-head{display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--line);}
 .drawer-head h4{font-size:1.2rem;}
 .drawer-body{flex:1; overflow-y:auto; padding:20px 24px; display:flex; flex-direction:column; gap:16px;}
 .cart-item{display:flex; gap:14px; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--line);}
-.cart-thumb{width:56px; height:56px; border-radius:12px; background:var(--frost); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0;}
+.cart-thumb{width:56px; height:56px; border-radius:12px; background:var(--frost); display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; overflow:hidden;}
+.cart-thumb img{width:100%; height:100%; object-fit:cover;}
 .cart-item .ci-name{font-weight:700; font-size:0.92rem;}
 .cart-item .ci-price{font-size:0.82rem; opacity:0.65;}
 .qty-ctrl{display:flex; align-items:center; gap:8px; margin-top:6px;}
@@ -165,7 +163,8 @@ main{padding:50px 0 100px;}
 .modal-box{background:var(--white); border-radius:var(--radius-lg); max-width:640px; width:100%; padding:36px; position:relative; transform:scale(0.9); transition:.35s cubic-bezier(.2,.8,.2,1); display:grid; grid-template-columns:1fr 1.2fr; gap:28px;}
 .modal-bg.show .modal-box{transform:scale(1);}
 .modal-close{position:absolute; top:16px; right:16px; width:36px; height:36px; border-radius:50%; background:var(--frost); display:flex; align-items:center; justify-content:center;}
-.modal-media{aspect-ratio:1; border-radius:var(--radius); background:linear-gradient(150deg,var(--frost),#fff); display:flex; align-items:center; justify-content:center; font-size:5rem;}
+.modal-media{aspect-ratio:1; border-radius:var(--radius); background:linear-gradient(150deg,var(--frost),#fff); display:flex; align-items:center; justify-content:center; font-size:5rem; overflow:hidden;}
+.modal-media img{width:80%; height:80%; object-fit:contain;}
 .modal-info h3{font-size:1.4rem; margin-bottom:8px;}
 .modal-info .price{font-size:1.6rem; display:block; margin:10px 0;}
 .modal-info p.desc{font-size:0.9rem; opacity:0.7; line-height:1.65; margin-bottom:16px;}
@@ -173,11 +172,21 @@ main{padding:50px 0 100px;}
 .float-wa{position:fixed; bottom:28px; left:28px; z-index:300; width:64px; height:64px; border-radius:50%; background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 34px rgba(37,211,102,0.5);}
 .float-wa svg{width:32px; height:32px;}
 
-footer{background:var(--ink); color:#f6e6ec; padding:50px 0 24px; margin-top:40px;}
-.footer-bottom{display:flex; justify-content:space-between; align-items:center; font-size:0.8rem; opacity:0.6; flex-wrap:wrap; gap:10px;}
-footer .logo{color:#fff; margin-bottom:16px;}
+footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relative; overflow:hidden;}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.1);}
+.footer-grid h5{font-size:0.95rem; margin-bottom:20px; color:#fff; letter-spacing:0.02em;}
+.footer-grid p{font-size:0.88rem; opacity:0.65; line-height:1.7; max-width:280px;}
+.footer-grid ul li{margin-bottom:12px;}
+.footer-grid ul a{font-size:0.88rem; opacity:0.7; transition:.25s ease;}
+.footer-grid ul a:hover{opacity:1; color:var(--accent); padding-left:4px;}
+.social-row{display:flex; gap:12px; margin-top:20px;}
+.social-row a{width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.08); display:flex; align-items:center; justify-content:center; transition:.3s ease;}
+.social-row a:hover{background:var(--primary); transform:translateY(-3px);}
+.social-row svg{width:18px; height:18px;}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:0.8rem; opacity:0.55; flex-wrap:wrap; gap:10px;}
+footer .logo{color:#fff;}
 
-@media (max-width:1100px){ .prod-grid{grid-template-columns:repeat(2,1fr);} }
+@media (max-width:1100px){ .prod-grid{grid-template-columns:repeat(2,1fr);} .footer-grid{grid-template-columns:1fr 1fr;} }
 @media (max-width:860px){
   nav, .nav-actions .icon-btn.desktop-only{display:none;}
   .hamburger{display:flex;}
@@ -187,12 +196,12 @@ footer .logo{color:#fff; margin-bottom:16px;}
   .toolbar{flex-direction:column; align-items:stretch;}
   .search-box{min-width:0;}
   .modal-box{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr; gap:28px;}
 }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
 <header id="siteHeader">
   <div class="container">
     <a href="index.html" class="logo"><span class="dot"></span> Chickmania</a>
@@ -239,7 +248,6 @@ footer .logo{color:#fff; margin-bottom:16px;}
   <a href="https://wa.me/923229104241" target="_blank" class="btn btn-wa" style="width:100%;">📲 Order on WhatsApp</a>
 </div>
 
-<!-- PAGE HERO -->
 <div class="page-hero">
   <div class="container">
     <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Products</span></div>
@@ -254,7 +262,7 @@ footer .logo{color:#fff; margin-bottom:16px;}
       <div class="filter-pills" id="filterPills"></div>
       <div class="search-box" id="searchBoxWrap">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-        <input type="text" id="productSearch" placeholder="Search nuggets, patties, sausages...">
+        <input type="text" id="productSearch" placeholder="Search kabab, kofta, patties, cheese...">
         <button class="clear-btn" id="clearSearch" aria-label="Clear search">✕</button>
       </div>
     </div>
@@ -272,10 +280,37 @@ footer .logo{color:#fff; margin-bottom:16px;}
   </div>
 </main>
 
-<!-- FOOTER -->
 <footer>
   <div class="container">
-    <a href="index.html" class="logo"><span class="dot" style="width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block;"></span> Chickmania</a>
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="dot"></span> Chickmania</a>
+        <p style="margin-top:16px;">Premium halal frozen chicken products — hygienically prepared, frozen fresh, delivered to your door.</p>
+        <div class="social-row" id="footerSocialRow"></div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#reviews">Reviews</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Categories</h5>
+        <ul id="footerCats"></ul>
+      </div>
+      <div>
+        <h5>Newsletter</h5>
+        <p>Get restock alerts and offers straight to your inbox.</p>
+        <form style="display:flex; gap:8px; margin-top:14px;" onsubmit="event.preventDefault(); this.reset(); alert('Subscribed! Welcome to Chickmania.');">
+          <input type="email" required placeholder="Email address" style="flex:1; padding:11px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#fff;">
+          <button class="btn btn-primary btn-sm" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
     <div class="footer-bottom">
       <span>© 2026 Chickmania. All rights reserved.</span>
       <span>Made with 🧊 for chicken lovers everywhere.</span>
@@ -287,7 +322,6 @@ footer .logo{color:#fff; margin-bottom:16px;}
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.05 4.91A9.816 9.816 0 0012.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zm-7.01 15.24h-.01a8.23 8.23 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.83c0 4.55-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.08 0 1.22.89 2.4 1.02 2.57.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
 </a>
 
-<!-- CART DRAWER -->
 <div class="drawer" id="cartDrawer">
   <div class="drawer-head"><h4>Your Cart</h4><button id="cartClose" style="font-size:1.3rem;">✕</button></div>
   <div class="drawer-body" id="cartBody"></div>
@@ -297,7 +331,6 @@ footer .logo{color:#fff; margin-bottom:16px;}
   </div>
 </div>
 
-<!-- QUICK VIEW MODAL -->
 <div class="modal-bg" id="quickViewModal">
   <div class="modal-box">
     <button class="modal-close" id="qvClose">✕</button>
@@ -316,19 +349,39 @@ footer .logo{color:#fff; margin-bottom:16px;}
   </div>
 </div>
 
+<script src="social-links.js"></script>
 <script>
 /* ============================================================
-   DATA (kept in sync with the home page catalog)
+   DATA — kept in sync with the home page catalog
    ============================================================ */
 const PRODUCTS = [
-  {id:1, name:"Zinger Burger Patty", cat:"Burger Patties", emoji:"🍔", weight:"500g (Pack of 6)", price:650, rating:5, stock:"in", ribbon:"best", desc:"Crispy-coated chicken breast patties, breaded and ready to fry or bake in minutes."},
-  {id:2, name:"Golden Crunch Nuggets", cat:"Nuggets", emoji:"🍗", weight:"400g (24 pcs)", price:520, rating:5, stock:"in", ribbon:"pop", desc:"Bite-sized nuggets with a golden, crunchy coating — a family favorite for lunchboxes."},
-  {id:3, name:"Premium Boneless Cubes", cat:"Boneless Chicken", emoji:"🍖", weight:"1kg", price:890, rating:4, stock:"in", ribbon:"", desc:"Hand-trimmed boneless chicken cubes, perfect for curries, karahi and stir-fry."},
-  {id:4, name:"Chicken Frank Sausages", cat:"Chicken Sausages", emoji:"🌭", weight:"340g (10 pcs)", price:480, rating:4, stock:"low", ribbon:"new", desc:"Smoky, juicy chicken franks — great for breakfast, hot dogs or grilling."},
-  {id:5, name:"Butter Garlic Paratha", cat:"Frozen Parathas", emoji:"🫓", weight:"5 pcs", price:340, rating:5, stock:"in", ribbon:"", desc:"Flaky, layered parathas brushed with butter and garlic — ready in 2 minutes."},
-  {id:6, name:"Peri Peri Garlic Sauce", cat:"Sauces & Garlic Paste", emoji:"🧄", weight:"250g Jar", price:290, rating:4, stock:"in", ribbon:"", desc:"Bold peri peri garlic sauce, made to pair with every Chickmania product."},
-  {id:7, name:"Spicy Wings Marinated", cat:"Boneless Chicken", emoji:"🍗", weight:"1kg", price:750, rating:5, stock:"in", ribbon:"best", desc:"Pre-marinated spicy chicken wings, oven or air-fryer ready straight from frozen."},
-  {id:8, name:"Classic Beef-Style Patty", cat:"Burger Patties", emoji:"🍔", weight:"500g (Pack of 6)", price:680, rating:4, stock:"low", ribbon:"pop", desc:"Juicy, char-grilled flavor chicken patties for the ultimate homemade burger night."},
+  {id:1, name:"Chicken Burger Patty", cat:"Breaded Chicken", emoji:"🍔", img:"images/products/chicken-burger-patty.png.jpeg", weight:"6 Pcs", price:550, rating:5, stock:"in", ribbon:"best", desc:"Crispy-coated chicken breast patties, breaded and ready to fry or bake in minutes."},
+  {id:2, name:"Chicken Sausages", cat:"Breaded Chicken", emoji:"🌭", img:"images/products/chicken-sausages.png.jpeg", weight:"10 Pcs", price:650, rating:4, stock:"in", ribbon:"new", desc:"Smoky, juicy chicken sausages — great for breakfast, hot dogs or grilling."},
+  {id:3, name:"Chicken Zinger Strips", cat:"Breaded Chicken", emoji:"🍗", img:"images/products/chicken-zinger-strips.png.jpeg", weight:"500g", price:880, rating:5, stock:"in", ribbon:"pop", desc:"Golden, crunchy zinger-style chicken strips, oven or air-fryer ready."},
+
+  {id:4, name:"Boneless Chicken", cat:"Raw Chicken", emoji:"🍖", img:"images/products/boneless-chicken.png.jpeg", weight:"500g", price:520, rating:4, stock:"in", ribbon:"", desc:"Hand-trimmed boneless chicken, perfect for curries, karahi and stir-fry."},
+
+  {id:5, name:"Beef Kofta", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-kofta-12pc.png.jpeg", weight:"12 Pcs", price:600, rating:4, stock:"in", ribbon:"", desc:"Classic seasoned beef kofta, ready to grill or curry straight from frozen."},
+  {id:6, name:"Beef Seekh Kabab", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-seekh-kabab.png.jpeg", weight:"12 Pcs", price:750, rating:5, stock:"in", ribbon:"best", desc:"Char-grill style beef seekh kabab, packed with authentic spice blends."},
+  {id:7, name:"Beef Kofta", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-kofta-18pc.png.jpeg", weight:"18 Pcs", price:900, rating:4, stock:"low", ribbon:"", desc:"Family-size pack of our classic seasoned beef kofta."},
+
+  {id:8, name:"Chicken Qeema", cat:"Marinated Chicken", emoji:"🍖", img:"images/products/chicken-qeema.png.jpeg", weight:"500g", price:580, rating:4, stock:"in", ribbon:"", desc:"Finely minced chicken qeema, ready for curries and everyday cooking."},
+  {id:9, name:"Beef Qeema Masala Mixed", cat:"Kabab & Kofta", emoji:"🥩", img:"images/products/beef-qeema-masala.png.jpeg", weight:"500g", price:650, rating:4, stock:"in", ribbon:"", desc:"Pre-spiced beef qeema masala mix, ready to cook in minutes."},
+
+  {id:10, name:"Cheddar Cheese Slices", cat:"Cheese", emoji:"🧀", img:"images/products/cheddar-cheese-slices.png.jpeg", weight:"250g", price:550, rating:5, stock:"in", ribbon:"", desc:"Smooth cheddar cheese slices — perfect for burgers and sandwiches."},
+  {id:11, name:"Cheddar Cheese Block", cat:"Cheese", emoji:"🧀", img:"images/products/cheddar-cheese-block.png.jpeg", weight:"500g", price:750, rating:5, stock:"in", ribbon:"pop", desc:"Rich cheddar cheese block, ideal for grating and melting."},
+  {id:12, name:"Shredded Mozzarella Cheese", cat:"Cheese", emoji:"🧀", img:"images/products/shredded-mozzarella.png.jpeg", weight:"500g", price:850, rating:5, stock:"in", ribbon:"best", desc:"Stretchy shredded mozzarella, made for pizzas and baked dishes."},
+
+  {id:13, name:"Chicken Qeema Rolls", cat:"Tea Time", emoji:"🌯", img:"images/products/chicken-qeema-rolls.png.jpeg", weight:"6 Pcs", price:350, rating:4, stock:"in", ribbon:"", desc:"Crispy rolls filled with spiced chicken qeema — great with evening tea."},
+  {id:14, name:"Chicken Tikka Rolls", cat:"Tea Time", emoji:"🌯", img:"images/products/chicken-tikka-rolls.png.jpeg", weight:"6 Pcs", price:350, rating:4, stock:"in", ribbon:"new", desc:"Smoky chicken tikka rolled and ready to fry for a quick tea-time snack."},
+  {id:15, name:"Beef Qeema Samosa", cat:"Tea Time", emoji:"🥟", img:"images/products/beef-qeema-samosa.png.jpeg", weight:"12 Pcs", price:350, rating:5, stock:"in", ribbon:"pop", desc:"Crispy samosas packed with spiced beef qeema, ready to fry from frozen."},
+
+  {id:16, name:"French Fries", cat:["Breakfast","Miscellaneous"], emoji:"🍟", img:"images/products/french-fries.png.jpeg", weight:"1 Kg", price:500, rating:4, stock:"in", ribbon:"", desc:"Crispy golden fries, oven or fryer ready — an easy side for any meal."},
+  {id:17, name:"Plain Paratha", cat:["Breakfast","Miscellaneous"], emoji:"🫓", img:"images/products/plain-paratha.png.jpeg", weight:"10 Pcs", price:450, rating:5, stock:"in", ribbon:"", desc:"Classic flaky plain parathas, ready to pan-fry in minutes for breakfast."},
+
+  {id:18, name:"Marinated Chicken Malai Boti", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/malai-boti.png.jpeg", weight:"500g", price:750, rating:5, stock:"in", ribbon:"best", desc:"Creamy malai boti marination, ready to skewer and grill straight from frozen."},
+  {id:19, name:"Marinated Haryali Chicken", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/haryali-chicken.png.jpeg", weight:"500g", price:650, rating:4, stock:"in", ribbon:"", desc:"Green herb haryali marinated chicken, packed with fresh coriander and mint flavor."},
+  {id:20, name:"Marinated Chicken Tikka", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/chicken-tikka.png.jpeg", weight:"500g", price:650, rating:5, stock:"in", ribbon:"pop", desc:"Classic tikka marination, char-grill or oven ready straight from the freezer."},
 ];
 
 function money(n){ return "Rs. " + n.toLocaleString(); }
@@ -339,6 +392,23 @@ function ribbonHTML(type){
   if(type==="new") return '<div class="ribbon new">🆕 New</div>';
   return "";
 }
+function catList(p){ return Array.isArray(p.cat) ? p.cat : [p.cat]; }
+function displayCat(p){ return catList(p).join(" / "); }
+function prodImgHTML(p, cls){
+  return `<img src="${p.img}" alt="${p.name}" class="${cls}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${p.emoji}',className:'prod-emoji'}))">`;
+}
+
+/* ============================================================
+   FOOTER SOCIAL ROW — rendered from shared SOCIAL_LINKS config
+   in social-links.js, so this page always matches index.html
+   ============================================================ */
+function renderFooterSocial(){
+  const el = document.getElementById("footerSocialRow");
+  if(!el || typeof SOCIAL_LINKS === "undefined") return;
+  el.innerHTML = SOCIAL_LINKS.map(s => `
+    <a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label}">${s.icon}</a>
+  `).join("");
+}
 
 let wishlist = new Set();
 let cart = [];
@@ -348,17 +418,17 @@ let currentSort = "default";
 function productCardHTML(p){
   const isWished = wishlist.has(p.id);
   return `
-  <div class="prod-card" data-cat="${p.cat}" data-name="${p.name.toLowerCase()}">
+  <div class="prod-card" data-cat="${catList(p).join('|')}" data-name="${p.name.toLowerCase()}">
     <div class="prod-media">
       ${ribbonHTML(p.ribbon)}
       <button class="wish-btn ${isWished?'active':''}" onclick="toggleWish(${p.id}, this)" aria-label="Add to wishlist">
         <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"/></svg>
       </button>
-      <span class="prod-emoji">${p.emoji}</span>
+      ${prodImgHTML(p, 'prod-media-img')}
       <button class="qv-btn" onclick="openQuickView(${p.id})">Quick View</button>
     </div>
     <div class="prod-body">
-      <span class="prod-cat">${p.cat}</span>
+      <span class="prod-cat">${displayCat(p)}</span>
       <h4>${p.name}</h4>
       <div class="prod-meta"><span>${p.weight}</span><span class="stars">${stars(p.rating)}</span></div>
       <div class="prod-price-row">
@@ -388,10 +458,11 @@ function renderProducts(){
   document.getElementById("searchBoxWrap").classList.toggle("has-val", searchVal.length>0);
 
   let filtered = PRODUCTS.filter(p=>{
-    const matchCat = currentFilter==="All" || p.cat===currentFilter;
+    const cats = catList(p);
+    const matchCat = currentFilter==="All" || cats.includes(currentFilter);
     const matchSearch = !searchVal ||
       p.name.toLowerCase().includes(searchVal) ||
-      p.cat.toLowerCase().includes(searchVal) ||
+      cats.join(" ").toLowerCase().includes(searchVal) ||
       p.desc.toLowerCase().includes(searchVal);
     return matchCat && matchSearch;
   });
@@ -405,7 +476,7 @@ function renderProducts(){
 }
 
 function renderFilterPills(){
-  const cats = ["All", ...new Set(PRODUCTS.map(p=>p.cat))];
+  const cats = ["All", "Raw Chicken", "Kabab & Kofta", "Marinated Chicken", "Breaded Chicken", "Cheese", "Parathas", "Breakfast", "Tea Time", "Miscellaneous"];
   document.getElementById("filterPills").innerHTML = cats.map(c=>
     `<button class="pill ${c===currentFilter?'active':''}" onclick="filterByCategory('${c.replace(/'/g,"\\'")}')">${c}</button>`
   ).join("");
@@ -427,18 +498,15 @@ document.getElementById("sortSelect").addEventListener("change", function(){
   renderProducts();
 });
 
-/* Prefill search/category from URL params coming from the home page */
 (function initFromQuery(){
   const params = new URLSearchParams(location.search);
   const q = params.get("q");
   const cat = params.get("cat");
   if(q) document.getElementById("productSearch").value = q;
-  if(cat && PRODUCTS.some(p=>p.cat===cat)) currentFilter = cat;
+  const knownCats = ["Raw Chicken", "Kabab & Kofta", "Marinated Chicken", "Breaded Chicken", "Cheese", "Parathas", "Breakfast", "Tea Time", "Miscellaneous"];
+  if(cat && knownCats.includes(cat)) currentFilter = cat;
 })();
 
-/* ============================================================
-   WISHLIST / CART
-   ============================================================ */
 window.toggleWish = function(id, btn){
   if(wishlist.has(id)){ wishlist.delete(id); btn.classList.remove("active"); }
   else { wishlist.add(id); btn.classList.add("active"); }
@@ -476,7 +544,7 @@ function updateCartUI(){
       const p = PRODUCTS.find(pp=>pp.id===c.id);
       return `
       <div class="cart-item">
-        <div class="cart-thumb">${p.emoji}</div>
+        <div class="cart-thumb">${prodImgHTML(p,'')}</div>
         <div style="flex:1;">
           <div class="ci-name">${p.name}</div>
           <div class="ci-price">${money(p.price)} x ${c.qty}</div>
@@ -507,13 +575,10 @@ function closeCart(){ document.getElementById("cartDrawer").classList.remove("op
 document.getElementById("cartToggle").addEventListener("click", openCart);
 document.getElementById("cartClose").addEventListener("click", closeCart);
 
-/* ============================================================
-   QUICK VIEW MODAL
-   ============================================================ */
 window.openQuickView = function(id){
   const p = PRODUCTS.find(pp=>pp.id===id);
-  document.getElementById("qvMedia").textContent = p.emoji;
-  document.getElementById("qvCat").textContent = p.cat;
+  document.getElementById("qvMedia").innerHTML = prodImgHTML(p,'');
+  document.getElementById("qvCat").textContent = displayCat(p);
   document.getElementById("qvName").textContent = p.name;
   document.getElementById("qvStars").textContent = stars(p.rating);
   document.getElementById("qvStock").textContent = p.stock==='in' ? '• In Stock' : '• Low Stock';
@@ -527,9 +592,6 @@ function closeQuickView(){ document.getElementById("quickViewModal").classList.r
 document.getElementById("qvClose").addEventListener("click", closeQuickView);
 document.getElementById("quickViewModal").addEventListener("click", e=>{ if(e.target.id==="quickViewModal") closeQuickView(); });
 
-/* ============================================================
-   NAV MOBILE / THEME
-   ============================================================ */
 const hamburgerBtn = document.getElementById("hamburgerBtn");
 const mobileMenu = document.getElementById("mobileMenu");
 const overlay = document.getElementById("overlay");
@@ -546,11 +608,9 @@ document.getElementById("themeToggle").addEventListener("click", ()=>{
   html.setAttribute("data-theme", dark ? "light" : "dark");
 });
 
-/* ============================================================
-   INIT
-   ============================================================ */
 renderFilterPills();
 renderProducts();
+renderFooterSocial();
 updateCartUI();
 </script>
 </body>
