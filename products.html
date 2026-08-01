@@ -131,9 +131,6 @@ main{padding:50px 0 100px;}
 .stars{color:var(--accent); font-size:0.82rem; letter-spacing:1px;}
 .prod-price-row{display:flex; align-items:baseline; justify-content:space-between; margin-top:2px;}
 .price{font-size:1.3rem; font-weight:800; color:var(--secondary); font-family:var(--font-display);}
-.stock{font-size:0.72rem; font-weight:700; padding:4px 10px; border-radius:100px;}
-.stock.in{background:rgba(46,204,113,0.14); color:#1a9e58;}
-.stock.low{background:rgba(255,193,7,0.18); color:#a56b00;}
 .prod-actions{display:flex; gap:8px; margin-top:8px;}
 .prod-actions .btn{flex:1; padding:12px 10px; font-size:0.78rem;}
 .prod-actions .btn-primary{background:var(--grad-primary); color:#fff; box-shadow:none;}
@@ -192,10 +189,20 @@ footer .logo{color:#fff;}
   .hamburger{display:flex;}
 }
 @media (max-width:640px){
-  .prod-grid{grid-template-columns:1fr 1fr;}
+  /* One product per row on mobile so cards never shrink/overflow */
+  .prod-grid{grid-template-columns:1fr; gap:18px;}
   .toolbar{flex-direction:column; align-items:stretch;}
   .search-box{min-width:0;}
-  .modal-box{grid-template-columns:1fr;}
+  .modal-box{
+    grid-template-columns:1fr;
+    max-width:92vw;
+    max-height:88vh;
+    overflow-y:auto;
+    padding:22px;
+    gap:14px;
+  }
+  .modal-media{aspect-ratio:1/0.85;}
+  .modal-close{top:10px; right:10px; width:32px; height:32px;}
   .footer-grid{grid-template-columns:1fr 1fr; gap:28px;}
 }
 </style>
@@ -240,7 +247,6 @@ footer .logo{color:#fff;}
   <ul>
     <li><a href="index.html">Home</a></li>
     <li><a href="products.html">Products</a></li>
-    <li><a href="index.html#categories">Categories</a></li>
     <li><a href="index.html#about">About</a></li>
     <li><a href="index.html#reviews">Reviews</a></li>
     <li><a href="index.html#contact">Contact</a></li>
@@ -338,7 +344,7 @@ footer .logo{color:#fff;}
     <div class="modal-info">
       <span class="prod-cat" id="qvCat"></span>
       <h3 id="qvName"></h3>
-      <div class="prod-meta"><span class="stars" id="qvStars"></span><span id="qvStock"></span></div>
+      <div class="prod-meta"><span class="stars" id="qvStars"></span></div>
       <span class="price" id="qvPrice"></span>
       <p class="desc" id="qvDesc"></p>
       <div class="modal-actions">
@@ -353,35 +359,44 @@ footer .logo{color:#fff;}
 <script>
 /* ============================================================
    DATA — kept in sync with the home page catalog
+   (Parathas and Breakfast categories merged into Miscellaneous)
    ============================================================ */
 const PRODUCTS = [
-  {id:1, name:"Chicken Burger Patty", cat:"Breaded Chicken", emoji:"🍔", img:"images/products/chicken-burger-patty.png.jpeg", weight:"6 Pcs", price:550, rating:5, stock:"in", ribbon:"best", desc:"Crispy-coated chicken breast patties, breaded and ready to fry or bake in minutes."},
-  {id:2, name:"Chicken Sausages", cat:"Breaded Chicken", emoji:"🌭", img:"images/products/chicken-sausages.png.jpeg", weight:"10 Pcs", price:650, rating:4, stock:"in", ribbon:"new", desc:"Smoky, juicy chicken sausages — great for breakfast, hot dogs or grilling."},
-  {id:3, name:"Chicken Zinger Strips", cat:"Breaded Chicken", emoji:"🍗", img:"images/products/chicken-zinger-strips.png.jpeg", weight:"500g", price:880, rating:5, stock:"in", ribbon:"pop", desc:"Golden, crunchy zinger-style chicken strips, oven or air-fryer ready."},
+  {id:1, name:"Chicken Burger Patty", cat:"Breaded Chicken", emoji:"🍔", img:"images/products/chicken-burger-patty.png.jpeg", weight:"6 Pcs", price:550, rating:5, ribbon:"best", desc:"Crispy-coated chicken breast patties, breaded and ready to fry or bake in minutes."},
+  {id:2, name:"Chicken Sausages", cat:"Breaded Chicken", emoji:"🌭", img:"images/products/chicken-sausages.png.jpeg", weight:"10 Pcs", price:650, rating:4, ribbon:"new", desc:"Smoky, juicy chicken sausages — great for breakfast, hot dogs or grilling."},
+  {id:3, name:"Chicken Zinger Strips", cat:"Breaded Chicken", emoji:"🍗", img:"images/products/chicken-zinger-strips.png.jpeg", weight:"500g", price:880, rating:5, ribbon:"pop", desc:"Golden, crunchy zinger-style chicken strips, oven or air-fryer ready."},
 
-  {id:4, name:"Boneless Chicken", cat:"Raw Chicken", emoji:"🍖", img:"images/products/boneless-chicken.png.jpeg", weight:"500g", price:520, rating:4, stock:"in", ribbon:"", desc:"Hand-trimmed boneless chicken, perfect for curries, karahi and stir-fry."},
+  {id:4, name:"Boneless Chicken", cat:"Raw Chicken", emoji:"🍖", img:"images/products/boneless-chicken.png.jpeg", weight:"500g", price:520, rating:4, ribbon:"", desc:"Hand-trimmed boneless chicken, perfect for curries, karahi and stir-fry."},
 
-  {id:5, name:"Beef Kofta", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-kofta-12pc.png.jpeg", weight:"12 Pcs", price:600, rating:4, stock:"in", ribbon:"", desc:"Classic seasoned beef kofta, ready to grill or curry straight from frozen."},
-  {id:6, name:"Beef Seekh Kabab", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-seekh-kabab.png.jpeg", weight:"12 Pcs", price:750, rating:5, stock:"in", ribbon:"best", desc:"Char-grill style beef seekh kabab, packed with authentic spice blends."},
-  {id:7, name:"Beef Kofta", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-kofta-18pc.png.jpeg", weight:"18 Pcs", price:900, rating:4, stock:"low", ribbon:"", desc:"Family-size pack of our classic seasoned beef kofta."},
+  {id:5, name:"Beef Kofta", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-kofta-12pc.png.jpeg", weight:"12 Pcs", price:600, rating:4, ribbon:"", desc:"Classic seasoned beef kofta, ready to grill or curry straight from frozen."},
+  {id:6, name:"Beef Seekh Kabab", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-seekh-kabab.png.jpeg", weight:"12 Pcs", price:750, rating:5, ribbon:"best", desc:"Char-grill style beef seekh kabab, packed with authentic spice blends."},
+  {id:7, name:"Beef Kofta", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/beef-kofta-18pc.png.jpeg", weight:"18 Pcs", price:900, rating:4, ribbon:"", desc:"Family-size pack of our classic seasoned beef kofta."},
 
-  {id:8, name:"Chicken Qeema", cat:"Marinated Chicken", emoji:"🍖", img:"images/products/chicken-qeema.png.jpeg", weight:"500g", price:580, rating:4, stock:"in", ribbon:"", desc:"Finely minced chicken qeema, ready for curries and everyday cooking."},
-  {id:9, name:"Beef Qeema Masala Mixed", cat:"Kabab & Kofta", emoji:"🥩", img:"images/products/beef-qeema-masala.png.jpeg", weight:"500g", price:650, rating:4, stock:"in", ribbon:"", desc:"Pre-spiced beef qeema masala mix, ready to cook in minutes."},
+  {id:8, name:"Chicken Qeema", cat:"Marinated Chicken", emoji:"🍖", img:"images/products/chicken-qeema.png.jpeg", weight:"500g", price:580, rating:4, ribbon:"", desc:"Finely minced chicken qeema, ready for curries and everyday cooking."},
+  {id:9, name:"Beef Qeema Masala Mixed", cat:"Kabab & Kofta", emoji:"🥩", img:"images/products/beef-qeema-masala.png.jpeg", weight:"500g", price:650, rating:4, ribbon:"", desc:"Pre-spiced beef qeema masala mix, ready to cook in minutes."},
 
-  {id:10, name:"Cheddar Cheese Slices", cat:"Cheese", emoji:"🧀", img:"images/products/cheddar-cheese-slices.png.jpeg", weight:"250g", price:550, rating:5, stock:"in", ribbon:"", desc:"Smooth cheddar cheese slices — perfect for burgers and sandwiches."},
-  {id:11, name:"Cheddar Cheese Block", cat:"Cheese", emoji:"🧀", img:"images/products/cheddar-cheese-block.png.jpeg", weight:"500g", price:750, rating:5, stock:"in", ribbon:"pop", desc:"Rich cheddar cheese block, ideal for grating and melting."},
-  {id:12, name:"Shredded Mozzarella Cheese", cat:"Cheese", emoji:"🧀", img:"images/products/shredded-mozzarella.png.jpeg", weight:"500g", price:850, rating:5, stock:"in", ribbon:"best", desc:"Stretchy shredded mozzarella, made for pizzas and baked dishes."},
+  {id:10, name:"Cheddar Cheese Slices", cat:"Cheese", emoji:"🧀", img:"images/products/cheddar-cheese-slices.png.jpeg", weight:"250g", price:550, rating:5, ribbon:"", desc:"Smooth cheddar cheese slices — perfect for burgers and sandwiches."},
+  {id:11, name:"Cheddar Cheese Block", cat:"Cheese", emoji:"🧀", img:"images/products/cheddar-cheese-block.png.jpeg", weight:"500g", price:750, rating:5, ribbon:"pop", desc:"Rich cheddar cheese block, ideal for grating and melting."},
+  {id:12, name:"Shredded Mozzarella Cheese", cat:"Cheese", emoji:"🧀", img:"images/products/shredded-mozzarella.png.jpeg", weight:"500g", price:850, rating:5, ribbon:"best", desc:"Stretchy shredded mozzarella, made for pizzas and baked dishes."},
 
-  {id:13, name:"Chicken Qeema Rolls", cat:"Tea Time", emoji:"🌯", img:"images/products/chicken-qeema-rolls.png.jpeg", weight:"6 Pcs", price:350, rating:4, stock:"in", ribbon:"", desc:"Crispy rolls filled with spiced chicken qeema — great with evening tea."},
-  {id:14, name:"Chicken Tikka Rolls", cat:"Tea Time", emoji:"🌯", img:"images/products/chicken-tikka-rolls.png.jpeg", weight:"6 Pcs", price:350, rating:4, stock:"in", ribbon:"new", desc:"Smoky chicken tikka rolled and ready to fry for a quick tea-time snack."},
-  {id:15, name:"Beef Qeema Samosa", cat:"Tea Time", emoji:"🥟", img:"images/products/beef-qeema-samosa.png.jpeg", weight:"12 Pcs", price:350, rating:5, stock:"in", ribbon:"pop", desc:"Crispy samosas packed with spiced beef qeema, ready to fry from frozen."},
+  {id:13, name:"Chicken Qeema Rolls", cat:"Tea Time", emoji:"🌯", img:"images/products/chicken-qeema-rolls.png.jpeg", weight:"6 Pcs", price:350, rating:4, ribbon:"", desc:"Crispy rolls filled with spiced chicken qeema — great with evening tea."},
+  {id:14, name:"Chicken Tikka Rolls", cat:"Tea Time", emoji:"🌯", img:"images/products/chicken-tikka-rolls.png.jpeg", weight:"6 Pcs", price:350, rating:4, ribbon:"new", desc:"Smoky chicken tikka rolled and ready to fry for a quick tea-time snack."},
+  {id:15, name:"Beef Qeema Samosa", cat:"Tea Time", emoji:"🥟", img:"images/products/beef-qeema-samosa.png.jpeg", weight:"12 Pcs", price:350, rating:5, ribbon:"pop", desc:"Crispy samosas packed with spiced beef qeema, ready to fry from frozen."},
 
-  {id:16, name:"French Fries", cat:["Breakfast","Miscellaneous"], emoji:"🍟", img:"images/products/french-fries.png.jpeg", weight:"1 Kg", price:500, rating:4, stock:"in", ribbon:"", desc:"Crispy golden fries, oven or fryer ready — an easy side for any meal."},
-  {id:17, name:"Plain Paratha", cat:["Breakfast","Miscellaneous"], emoji:"🫓", img:"images/products/plain-paratha.png.jpeg", weight:"10 Pcs", price:450, rating:5, stock:"in", ribbon:"", desc:"Classic flaky plain parathas, ready to pan-fry in minutes for breakfast."},
+  {id:16, name:"French Fries", cat:"Miscellaneous", emoji:"🍟", img:"images/products/french-fries.png.jpeg", weight:"1 Kg", price:500, rating:4, ribbon:"", desc:"Crispy golden fries, oven or fryer ready — an easy side for any meal."},
+  {id:17, name:"Plain Paratha", cat:"Miscellaneous", emoji:"🫓", img:"images/products/plain-paratha.png.jpeg", weight:"10 Pcs", price:450, rating:5, ribbon:"", desc:"Classic flaky plain parathas, ready to pan-fry in minutes for breakfast."},
 
-  {id:18, name:"Marinated Chicken Malai Boti", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/malai-boti.png.jpeg", weight:"500g", price:750, rating:5, stock:"in", ribbon:"best", desc:"Creamy malai boti marination, ready to skewer and grill straight from frozen."},
-  {id:19, name:"Marinated Haryali Chicken", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/haryali-chicken.png.jpeg", weight:"500g", price:650, rating:4, stock:"in", ribbon:"", desc:"Green herb haryali marinated chicken, packed with fresh coriander and mint flavor."},
-  {id:20, name:"Marinated Chicken Tikka", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/chicken-tikka.png.jpeg", weight:"500g", price:650, rating:5, stock:"in", ribbon:"pop", desc:"Classic tikka marination, char-grill or oven ready straight from the freezer."},
+  {id:18, name:"Marinated Chicken Malai Boti", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/malai-boti.png.jpeg", weight:"500g", price:750, rating:5, ribbon:"best", desc:"Creamy malai boti marination, ready to skewer and grill straight from frozen."},
+  {id:19, name:"Marinated Haryali Chicken", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/haryali-chicken.png.jpeg", weight:"500g", price:650, rating:4, ribbon:"", desc:"Green herb haryali marinated chicken, packed with fresh coriander and mint flavor."},
+  {id:20, name:"Marinated Chicken Tikka", cat:"Marinated Chicken", emoji:"🍗", img:"images/products/chicken-tikka.png.jpeg", weight:"500g", price:650, rating:5, ribbon:"pop", desc:"Classic tikka marination, char-grill or oven ready straight from the freezer."},
+  {id:21, name:"HM Beef Tikki", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/hm-beef-tikki-jumbo.png.jpeg", weight:"Jumbo Pack (20 Pcs)", price:1600, rating:5, ribbon:"best", desc:"Home-made style beef tikki in a jumbo family pack, seasoned and ready to pan-fry."},
+  {id:22, name:"HM Beef Tikki", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/hm-beef-tikki-10pc.png.jpeg", weight:"10 Pcs", price:850, rating:5, ribbon:"", desc:"Home-made style beef tikki, seasoned and ready to pan-fry straight from frozen."},
+  {id:23, name:"HM Beef Tikki", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/hm-beef-tikki-6pc.png.jpeg", weight:"6 Pcs", price:550, rating:5, ribbon:"", desc:"Home-made style beef tikki in a small pack, seasoned and ready to pan-fry."},
+  {id:24, name:"HM Chicken Tender Pops", cat:"Breaded Chicken", emoji:"🍗", img:"images/products/hm-chicken-tender-pops-jumbo.png.jpeg", weight:"Jumbo Pack", price:1400, rating:5, ribbon:"pop", desc:"Home-made style crispy chicken tender pops in a jumbo family pack, oven or fryer ready."},
+  {id:25, name:"HM Chicken Tender Pops", cat:"Breaded Chicken", emoji:"🍗", img:"images/products/hm-chicken-tender-pops-500g.png.jpeg", weight:"500g", price:750, rating:5, ribbon:"", desc:"Home-made style crispy chicken tender pops, oven or fryer ready in minutes."},
+  {id:26, name:"Mozzarella Cheese Block", cat:"Cheese", emoji:"🧀", img:"images/products/mozzarella-cheese-block.png.jpeg", weight:"500g", price:850, rating:5, ribbon:"new", desc:"Rich mozzarella cheese block, ideal for grating and melting into your favorite dishes."},
+  {id:27, name:"Chicken Gola Kabab", cat:"Kabab & Kofta", emoji:"🍢", img:"images/products/chicken-gola-kabab.png.jpeg", weight:"20 Pcs", price:550, rating:4, ribbon:"", desc:"Bite-size chicken gola kabab, packed with spice and ready to grill or fry from frozen."},
+  {id:29, name:"Chicken Nuggets", cat:"Breaded Chicken", emoji:"🍗", img:"images/products/chicken-nuggets-jumbo.png.jpeg", weight:"Jumbo Pack", price:1150, rating:5, ribbon:"pop", desc:"Golden, crispy chicken nuggets in a jumbo family pack, oven or air-fryer ready."},
 ];
 
 function money(n){ return "Rs. " + n.toLocaleString(); }
@@ -433,7 +448,6 @@ function productCardHTML(p){
       <div class="prod-meta"><span>${p.weight}</span><span class="stars">${stars(p.rating)}</span></div>
       <div class="prod-price-row">
         <span class="price">${money(p.price)}</span>
-        <span class="stock ${p.stock}">${p.stock==='in'?'In Stock':'Low Stock'}</span>
       </div>
       <div class="prod-actions">
         <button class="btn btn-primary" onclick="addToCart(${p.id})">Add to Cart</button>
@@ -476,7 +490,7 @@ function renderProducts(){
 }
 
 function renderFilterPills(){
-  const cats = ["All", "Raw Chicken", "Kabab & Kofta", "Marinated Chicken", "Breaded Chicken", "Cheese", "Parathas", "Breakfast", "Tea Time", "Miscellaneous"];
+  const cats = ["All", "Raw Chicken", "Kabab & Kofta", "Marinated Chicken", "Breaded Chicken", "Cheese", "Tea Time", "Miscellaneous"];
   document.getElementById("filterPills").innerHTML = cats.map(c=>
     `<button class="pill ${c===currentFilter?'active':''}" onclick="filterByCategory('${c.replace(/'/g,"\\'")}')">${c}</button>`
   ).join("");
@@ -503,7 +517,7 @@ document.getElementById("sortSelect").addEventListener("change", function(){
   const q = params.get("q");
   const cat = params.get("cat");
   if(q) document.getElementById("productSearch").value = q;
-  const knownCats = ["Raw Chicken", "Kabab & Kofta", "Marinated Chicken", "Breaded Chicken", "Cheese", "Parathas", "Breakfast", "Tea Time", "Miscellaneous"];
+  const knownCats = ["Raw Chicken", "Kabab & Kofta", "Marinated Chicken", "Breaded Chicken", "Cheese", "Tea Time", "Miscellaneous"];
   if(cat && knownCats.includes(cat)) currentFilter = cat;
 })();
 
@@ -581,7 +595,6 @@ window.openQuickView = function(id){
   document.getElementById("qvCat").textContent = displayCat(p);
   document.getElementById("qvName").textContent = p.name;
   document.getElementById("qvStars").textContent = stars(p.rating);
-  document.getElementById("qvStock").textContent = p.stock==='in' ? '• In Stock' : '• Low Stock';
   document.getElementById("qvPrice").textContent = money(p.price) + " / " + p.weight;
   document.getElementById("qvDesc").textContent = p.desc;
   document.getElementById("qvWa").href = `https://wa.me/923229104241?text=${encodeURIComponent('Hi Chickmania, I want to order: '+p.name+' ('+p.weight+') - '+money(p.price))}`;
