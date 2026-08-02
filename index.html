@@ -6,7 +6,7 @@
 <title>Chickmania | Premium Frozen Chicken Products</title>
 <meta name="description" content="Chickmania — premium, hygienically prepared, halal frozen chicken products. Burger patties, kabab, kofta, boneless chicken, cheese, parathas and more, delivered fresh-frozen to your door.">
 <meta name="theme-color" content="#8B003A">
-
+<link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -167,10 +167,10 @@ header.solid{
   background:var(--glass); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
   box-shadow:var(--shadow-sm); padding:12px 0; border-bottom:1px solid var(--line);
 }
-.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.5rem; color:#fff; letter-spacing:-0.02em; flex-shrink:0; min-width:0;}
+.logo{display:flex; align-items:center; gap:10px; font-family:var(--font-display); font-weight:800; font-size:1.5rem; color:#fff; letter-spacing:-0.02em; flex-shrink:0; min-width:0; text-transform:uppercase;}
 header.solid .logo, .footer .logo{color:var(--secondary);}
 html[data-theme="dark"] header.solid .logo{color:#ffdce8;}
-.logo .dot{width:11px; height:11px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(255,193,7,0.25); flex-shrink:0;}
+.logo .logo-img{height:32px; width:auto; object-fit:contain; flex-shrink:0;}
 nav ul{display:flex; align-items:center; gap:34px;}
 nav ul a{font-weight:600; font-size:0.95rem; color:#fff; position:relative; padding:6px 0;}
 header.solid nav ul a{color:var(--text);}
@@ -257,25 +257,20 @@ header.solid .hamburger{background:rgba(139,0,58,0.08); color:var(--secondary);}
 .cat-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:22px;}
 .cat-card{
   position:relative; padding:34px 20px 26px; border-radius:var(--radius); text-align:center; cursor:pointer;
-  background:var(--frost); box-shadow:var(--shadow-sm); border:1px solid var(--line); overflow:hidden;
+  background:var(--grad-primary); box-shadow:var(--shadow-sm); border:1px solid var(--line); overflow:hidden;
   transition:transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s ease;
 }
-.cat-card::before{
-  content:""; position:absolute; inset:0; background:var(--grad-primary); opacity:0; transition:opacity .4s ease; z-index:0;
-}
 .cat-card:hover{transform:translateY(-10px) scale(1.03); box-shadow:var(--shadow-lg);}
-.cat-card:hover::before{opacity:1;}
 .cat-card > *{position:relative; z-index:1;}
 .cat-icon{
-  width:84px; height:84px; margin:0 auto 16px; border-radius:50%; background:var(--frost);
+  width:84px; height:84px; margin:0 auto 16px; border-radius:50%; background:rgba(255,255,255,0.2);
   display:flex; align-items:center; justify-content:center; font-size:1.8rem; transition:.4s ease;
   overflow:hidden;
 }
 .cat-icon img{width:100%; height:100%; object-fit:cover; border-radius:50%;}
-.cat-card:hover .cat-icon{background:rgba(255,255,255,0.2); transform:scale(1.1) rotate(-6deg);}
-.cat-card h4{font-size:1rem; margin-bottom:6px; transition:.3s ease;}
-.cat-card p{font-size:0.8rem; opacity:0.6; transition:.3s ease;}
-.cat-card:hover h4, .cat-card:hover p{color:#fff; opacity:1;}
+.cat-card:hover .cat-icon{transform:scale(1.1) rotate(-6deg);}
+.cat-card h4{font-size:1rem; margin-bottom:6px; transition:.3s ease; color:#fff;}
+.cat-card p{font-size:0.8rem; opacity:1; transition:.3s ease; color:#fff;}
 
 .toolbar{display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between; margin-bottom:38px;}
 .filter-pills{display:flex; gap:10px; flex-wrap:wrap;}
@@ -306,6 +301,8 @@ header.solid .hamburger{background:rgba(139,0,58,0.08); color:var(--secondary);}
   content:""; position:absolute; width:200%; height:200%; top:-50%; left:-50%;
   background:conic-gradient(from 0deg, transparent 0 80%, rgba(233,30,99,0.06) 100%);
   animation:spin 10s linear infinite;
+  z-index: 0;
+  pointer-events: none;
 }
 @keyframes spin{to{transform:rotate(360deg);}}
 .prod-emoji{font-size:4rem; filter:drop-shadow(0 14px 18px rgba(139,0,58,0.25)); position:relative; z-index:1; transition:transform .5s ease;}
@@ -339,7 +336,8 @@ header.solid .hamburger{background:rgba(139,0,58,0.08); color:var(--secondary);}
 .prod-meta{display:flex; align-items:center; justify-content:space-between; font-size:0.82rem; opacity:0.7;}
 .stars{color:var(--accent); font-size:0.82rem; letter-spacing:1px;}
 .prod-price-row{display:flex; align-items:baseline; justify-content:space-between; margin-top:2px;}
-.price{font-size:1.3rem; font-weight:800; color:var(--secondary); font-family:var(--font-display);}
+.price{font-size:1.05rem; font-weight:800; color:var(--secondary); font-family:var(--font-body);}
+.price-disclaimer{font-size:0.78rem; opacity:0.6; font-style:italic; margin-top:8px;}
 .prod-actions{display:flex; gap:8px; margin-top:8px;}
 .prod-actions .btn{flex:1; padding:12px 10px; font-size:0.78rem;}
 .prod-actions .btn-primary{background:var(--grad-primary); color:#fff; box-shadow:none;}
@@ -370,6 +368,11 @@ header.solid .hamburger{background:rgba(139,0,58,0.08); color:var(--secondary);}
 .why-card h4{font-size:1.12rem; margin-bottom:8px;}
 .why-card p{font-size:0.9rem; opacity:0.7; line-height:1.55;}
 
+#bestsellers-section{position:relative; background-repeat:no-repeat;}
+#bestsellers-section::before{
+  content:""; position:absolute; inset:0; background:rgba(247,235,238,0.9); z-index:0;
+}
+#bestsellers-section > .container{position:relative; z-index:1;}
 .carousel-wrap{position:relative; overflow:visible; max-width:100%;}
 .carousel{display:flex; gap:22px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; scrollbar-width:none; -webkit-overflow-scrolling:touch;}
 .carousel::-webkit-scrollbar{display:none;}
@@ -491,7 +494,9 @@ header.solid .hamburger{background:rgba(139,0,58,0.08); color:var(--secondary);}
 .form-msg.show{display:block;}
 
 footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relative; overflow:hidden;}
-.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.1);}
+footer .logo{color:#fff;}
+footer .logo .logo-img{filter:brightness(1.2);}
+.footer-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr; gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.1);}
 .footer-grid h5{font-size:0.95rem; margin-bottom:20px; color:#fff; letter-spacing:0.02em;}
 .footer-grid p{font-size:0.88rem; opacity:0.65; line-height:1.7; max-width:280px;}
 .footer-grid ul li{margin-bottom:12px;}
@@ -503,8 +508,11 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
 .social-row svg{width:18px; height:18px;}
 .footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:24px; font-size:0.8rem; opacity:0.55; flex-wrap:wrap; gap:10px;}
 
+footer input::placeholder{color:rgba(255,255,255,0.5);}
+footer input:focus{background:rgba(255,255,255,0.12); border-color:rgba(255,255,255,0.3);}
+
 .float-wa{
-  position:fixed; bottom:28px; left:28px; z-index:300; width:64px; height:64px; border-radius:50%;
+  position:fixed; bottom:100px; right:28px; z-index:300; width:64px; height:64px; border-radius:50%;
   background:#25D366; color:#fff; display:flex; align-items:center; justify-content:center; box-shadow:0 14px 34px rgba(37,211,102,0.5);
   animation:waPulse 2.6s ease-in-out infinite;
 }
@@ -516,6 +524,65 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   opacity:0; visibility:hidden; transform:translateY(20px); transition:.4s ease;
 }
 .back-top.show{opacity:1; visibility:visible; transform:translateY(0);}
+
+.price-alert{
+  background:linear-gradient(135deg, rgba(233,30,99,0.95) 0%, rgba(139,0,58,0.95) 100%);
+  color:#fff;
+  padding:4px 0;
+  border-top:2px solid rgba(255,193,7,0.5);
+  border-bottom:2px solid rgba(255,193,7,0.5);
+  box-shadow:0 6px 20px rgba(233,30,99,0.25);
+  overflow:hidden;
+  white-space:nowrap;
+}
+.alert-track{
+  display:inline-flex;
+  width:max-content;
+  animation:alertMarquee 20s linear infinite;
+}
+.alert-track:hover{animation-play-state:paused;}
+@keyframes alertMarquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+.alert-content{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font-size:0.9rem;
+  font-weight:600;
+  letter-spacing:0.3px;
+  padding:0 40px;
+  flex-shrink:0;
+}
+.alert-icon{
+  font-size:1.2rem;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+}
+.alert-text{
+  line-height:1.4;
+}
+.alert-link{
+  color:#fff;
+  background:rgba(255,193,7,0.3);
+  padding:3px 8px;
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:700;
+  border:1.5px solid rgba(255,193,7,0.7);
+  transition:all .3s ease;
+  display:inline-block;
+  margin:0 2px;
+  font-size:0.88rem;
+}
+.alert-link:hover{
+  background:rgba(255,193,7,0.6);
+  border-color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(255,193,7,0.4);
+}
 
 .drawer{
   position:fixed; top:0; right:-100%; width:min(400px,92vw); height:100vh; background:var(--white); z-index:700;
@@ -568,7 +635,8 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   .about-wrap{grid-template-columns:1fr; gap:40px;}
   .about-visual{max-width:280px; min-height:280px; margin:0 auto;}
   .contact-wrap{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1.2fr 0.9fr 0.9fr; gap:28px;}
+  .footer-grid h5{margin-bottom:14px; font-size:0.9rem;}
   .masonry{column-count:3;}
 }
 @media (max-width:860px){
@@ -576,6 +644,8 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   .hamburger{display:flex;}
   .steps{grid-template-columns:1fr; gap:36px;}
   .step-line{display:none;}
+  .footer-grid{grid-template-columns:1fr; gap:28px;}
+  .footer-grid h5{margin-top:12px;}
   .masonry{column-count:2;}
 }
 @media (max-width:640px){
@@ -585,7 +655,16 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   /* One product per row on mobile so cards never shrink/overflow */
   .prod-grid{grid-template-columns:1fr; gap:18px;}
   .why-grid{grid-template-columns:1fr;}
-  .footer-grid{grid-template-columns:1fr 1fr; gap:28px;}
+  .footer-grid{grid-template-columns:1fr; gap:24px;}
+  .footer-grid h5{margin-top:16px; font-size:0.9rem;}
+  .footer-grid p{font-size:0.82rem; max-width:none;}
+  .footer-grid > div:first-child{border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:24px;}
+  .footer-grid ul li{margin-bottom:10px;}
+  .footer-grid ul a{font-size:0.82rem;}
+  footer .logo{font-size:1.2rem; gap:6px; margin-bottom:12px;}
+  footer .logo .logo-img{height:24px;}
+  .social-row a{width:36px; height:36px;}
+  .footer-bottom{font-size:0.75rem; flex-direction:column; gap:8px; text-align:center;}
   .modal-box{
     grid-template-columns:1fr;
     max-width:92vw;
@@ -599,6 +678,11 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   .hero-actions{flex-direction:column; width:100%;}
   .hero-actions .btn{width:100%;}
   .masonry{column-count:1;}
+
+  .price-alert{padding:4px 0;}
+  .alert-content{gap:8px; font-size:0.78rem; padding:0 24px;}
+  .alert-icon{font-size:1rem;}
+  .alert-link{padding:3px 8px; font-size:0.72rem; margin:1px 0;}
 
   /* Header: keep logo + icons on one line, no overflow, no accidental horizontal scroll */
   header .container{padding:0 14px; gap:6px;}
@@ -654,7 +738,7 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
 
 <header id="siteHeader">
   <div class="container">
-    <a href="#home" class="logo"><span class="dot"></span> Chickmania</a>
+    <a href="#home" class="logo"><img src="images/logo.png" alt="Chickmania" class="logo-img"> Chickmania</a>
     <nav>
       <ul>
         <li><a href="#home">Home</a></li>
@@ -699,7 +783,7 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
 <div class="overlay" id="overlay"></div>
 <div class="mobile-menu" id="mobileMenu">
   <button class="mm-close" id="mmClose">✕</button>
-  <a href="#home" class="logo" style="color:var(--secondary);"><span class="dot"></span> Chickmania</a>
+  <a href="#home" class="logo" style="color:var(--secondary);"><img src="images/logo.png" alt="Chickmania" class="logo-img"> Chickmania</a>
   <ul>
     <li><a href="#home">Home</a></li>
     <li><a href="products.html">Products</a></li>
@@ -717,7 +801,7 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
     <div class="fallback-bg" id="fallbackBg"></div>
   </div>
   <div class="hero-content">
-    <h1 class="reveal">Premium Frozen<br><em>Chicken Products</em></h1>
+    <h1 class="reveal">Premium Frozen<br><em>Chicken & Beef Products</em></h1>
     <p class="sub reveal"><b>Fresh.</b> Hygienically Prepared.<br><b>Frozen Fresh.</b> Delivered to Your Door.</p>
     <div class="hero-actions reveal">
       <a href="products.html" class="btn btn-primary">🛒 Shop Now</a>
@@ -744,12 +828,26 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   </div>
 </section>
 
-<section style="background:#f7ebee;">
+<div class="price-alert">
+  <div class="alert-track">
+    <span class="alert-content">
+      <span class="alert-icon">⚠️</span>
+      <span class="alert-text">Prices update regularly on a daily basis. Please <a href="https://wa.me/923229104241" target="_blank" class="alert-link">confirm prices on WhatsApp</a> before placing your order.</span>
+    </span>
+    <span class="alert-content">
+      <span class="alert-icon">⚠️</span>
+      <span class="alert-text">Prices update regularly on a daily basis. Please <a href="https://wa.me/923229104241" target="_blank" class="alert-link">confirm prices on WhatsApp</a> before placing your order.</span>
+    </span>
+  </div>
+</div>
+
+<section id="bestsellers-section" style="background:#f7ebee; background-image:url('images/products-section-bg.jpg'); background-size:cover; background-position:center;">
   <div class="container">
     <div class="section-head">
       <span class="eyebrow">Customer Favorites</span>
       <h2 class="reveal">Best Sellers</h2>
       <p class="reveal">The packs that keep flying off shelves — and back into shopping carts.</p>
+      <p class="price-disclaimer reveal">*Prices are subject to change without prior notice.</p>
     </div>
     <div class="carousel-wrap">
       <button class="car-btn" id="carPrev" aria-label="Previous products">←</button>
@@ -893,7 +991,7 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#home" class="logo" style="color:#fff;"><span class="dot"></span> Chickmania</a>
+        <a href="#home" class="logo" style="color:#fff;"><img src="images/logo.png" alt="Chickmania" class="logo-img"> Chickmania</a>
         <p style="margin-top:16px;">Premium halal frozen chicken products — hygienically prepared, frozen fresh, delivered to your door.</p>
         <div class="social-row" id="footerSocialRow"></div>
       </div>
@@ -910,14 +1008,6 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
       <div>
         <h5>Categories</h5>
         <ul id="footerCats"></ul>
-      </div>
-      <div>
-        <h5>Newsletter</h5>
-        <p>Get restock alerts and offers straight to your inbox.</p>
-        <form style="display:flex; gap:8px; margin-top:14px;" onsubmit="event.preventDefault(); this.reset(); alert('Subscribed! Welcome to Chickmania.');">
-          <input type="email" required placeholder="Email address" style="flex:1; padding:11px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:#fff;">
-          <button class="btn btn-primary btn-sm" type="submit">Join</button>
-        </form>
       </div>
     </div>
     <div class="footer-bottom">
@@ -938,6 +1028,7 @@ footer{background:var(--ink); color:#f6e6ec; padding:80px 0 24px; position:relat
   <div class="drawer-foot">
     <div class="subtotal-row"><span>Subtotal</span><span id="cartSubtotal">Rs. 0</span></div>
     <a class="btn btn-wa" id="waCheckout" style="width:100%;" target="_blank">📲 Checkout on WhatsApp</a>
+    <p class="price-disclaimer" style="text-align:center; font-size:0.75rem; opacity:0.6; margin-top:2px;">*Prices are subject to change without prior notice.</p>
   </div>
 </div>
 
@@ -1149,7 +1240,9 @@ function renderReviews(){
 }
 
 function renderGallery(){
-  document.getElementById("masonryGrid").innerHTML = GALLERY.map((g,i)=>`
+  const el = document.getElementById("masonryGrid");
+  if(!el) return;
+  el.innerHTML = GALLERY.map((g,i)=>`
     <div class="mason-item reveal" data-cap="${g.cap}" onclick="openLightbox(${i})">
       <div class="tile" style="height:${g.h}px; background:${g.grad};">${g.icon}</div>
     </div>`).join("");
@@ -1396,16 +1489,34 @@ function setupReveals(){
 }
 setupReveals();
 
+/* ============================================================
+   COUNTERS — count from 0 to target, triggered only when the
+   "Our Story" section actually scrolls into view (not on load)
+   ============================================================ */
 function animateCounters(){
-  document.querySelectorAll(".counter-card .num").forEach(el=>{
-    const target = parseFloat(el.dataset.target);
-    const suffix = el.dataset.suffix || "";
-    let obj = {val:0};
-    gsap.to(obj, {
-      val: target, duration:1.6, ease:"power2.out", delay:0.3,
-      onUpdate:()=>{ el.textContent = Math.floor(obj.val) + suffix; }
+  const counters = document.querySelectorAll(".counter-card .num");
+  // start every counter visibly at 0
+  counters.forEach(el => el.textContent = "0" + (el.dataset.suffix || ""));
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        counters.forEach(el=>{
+          const target = parseFloat(el.dataset.target);
+          const suffix = el.dataset.suffix || "";
+          let obj = {val:0};
+          gsap.to(obj, {
+            val: target, duration:1.8, ease:"power2.out",
+            onUpdate:()=>{ el.textContent = Math.floor(obj.val) + suffix; }
+          });
+        });
+        observer.disconnect(); // only run once
+      }
     });
-  });
+  }, {threshold:0.4});
+
+  const aboutSection = document.querySelector("#about");
+  if(aboutSection) observer.observe(aboutSection);
 }
 animateCounters();
 
